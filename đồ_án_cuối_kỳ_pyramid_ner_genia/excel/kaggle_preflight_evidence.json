@@ -1,0 +1,457 @@
+{
+  "H2_seed42": {
+    "status": "PASS",
+    "source_sha256": "a3fcb2ed6f8aa195aadfcb9d4b7390fe2e075ec95b40c2f66ee7679f1c9f1e0f",
+    "notebook": "https://www.kaggle.com/code/ngccunghunh/pyramid-genia-h2-final-source-cpu-preflight",
+    "contextual_dataset": "https://www.kaggle.com/datasets/ngccunghunh/pyramid-genia-contextual-h2-v1",
+    "evidence": "..\\Pyramid_Kaggle_Full_V1_Upload\\h2_cpu_preflight_final\\output\\pyramid-genia-h2-final-source-cpu-preflight.log"
+  },
+  "H3_seed42": {
+    "status": "PASS",
+    "source_sha256": "a3fcb2ed6f8aa195aadfcb9d4b7390fe2e075ec95b40c2f66ee7679f1c9f1e0f",
+    "notebook": "https://www.kaggle.com/code/ngccunghunh/pyramid-genia-h3-final-source-cpu-preflight",
+    "contextual_dataset": "https://www.kaggle.com/datasets/ngccunghunh/pyramid-genia-contextual-h3-v1",
+    "evidence": "..\\Pyramid_Kaggle_Full_V1_Upload\\h3_cpu_preflight_final\\output\\pyramid-genia-h3-final-source-cpu-preflight.log"
+  },
+  "H4_seed42": {
+    "status": "PASS",
+    "source_sha256": "a3fcb2ed6f8aa195aadfcb9d4b7390fe2e075ec95b40c2f66ee7679f1c9f1e0f",
+    "notebook": "https://www.kaggle.com/code/ngccunghunh/pyramid-genia-h4-final-source-cpu-preflight",
+    "contextual_dataset": "https://www.kaggle.com/datasets/ngccunghunh/pyramid-genia-contextual-h4-v1",
+    "evidence": "..\\Pyramid_Kaggle_Full_V1_Upload\\h4_cpu_preflight_final\\output\\pyramid-genia-h4-final-source-cpu-preflight.log"
+  },
+  "H5_seed42": {
+    "status": "PASS",
+    "source_sha256": "a3fcb2ed6f8aa195aadfcb9d4b7390fe2e075ec95b40c2f66ee7679f1c9f1e0f",
+    "notebook": "https://www.kaggle.com/code/ngccunghunh/pyramid-genia-h5-source343-cpu-preflight",
+    "contextual_dataset": "https://www.kaggle.com/datasets/ngccunghunh/pyramid-genia-contextual-h5-v1",
+    "evidence": "..\\Pyramid_Kaggle_Full_V1_Upload\\h5_cpu_preflight_final\\output\\pyramid-genia-h5-source343-cpu-preflight.log"
+  },
+  "H6_seed42": {
+    "status": "PASS",
+    "source_sha256": "a3fcb2ed6f8aa195aadfcb9d4b7390fe2e075ec95b40c2f66ee7679f1c9f1e0f",
+    "notebook": "https://www.kaggle.com/code/ngccunghunh/pyramid-genia-h6-source343-cpu-preflight",
+    "contextual_dataset": "https://www.kaggle.com/datasets/ngccunghunh/pyramid-genia-contextual-h3-v1",
+    "evidence": "..\\Pyramid_Kaggle_Full_V1_Upload\\h6_cpu_preflight_final\\output\\pyramid-genia-h6-source343-cpu-preflight.log"
+  },
+  "H1_seed42": {
+    "status": "PASS",
+    "source_sha256": "a3fcb2ed6f8aa195aadfcb9d4b7390fe2e075ec95b40c2f66ee7679f1c9f1e0f",
+    "notebook": "https://www.kaggle.com/code/ngccunghunh/pyramid-genia-h1-final-source-cpu-preflight",
+    "contextual_dataset": "https://www.kaggle.com/datasets/ngccunghunh/pyramid-genia-contextual-h1-v1",
+    "evidence": "..\\Pyramid_Kaggle_Full_V1_Upload\\h1_cpu_preflight_final\\output\\pyramid-genia-h1-final-source-cpu-preflight.log"
+  },
+  "R1_seed42": {
+    "status": "PASS",
+    "source_sha256": "a3fcb2ed6f8aa195aadfcb9d4b7390fe2e075ec95b40c2f66ee7679f1c9f1e0f",
+    "notebook": "https://www.kaggle.com/code/ngccunghunh/pyramid-genia-all-23-final-source-cpu-preflight",
+    "contextual_dataset": null,
+    "evidence": "..\\Pyramid_Kaggle_Full_V1_Upload\\all_cpu_preflight_final\\output\\pyramid-genia-all-23-final-source-cpu-preflight.log"
+  },
+  "O1_seed42": {
+    "status": "PASS",
+    "source_sha256": "a3fcb2ed6f8aa195aadfcb9d4b7390fe2e075ec95b40c2f66ee7679f1c9f1e0f",
+    "notebook": "https://www.kaggle.com/code/ngccunghunh/pyramid-genia-all-23-final-source-cpu-preflight",
+    "contextual_dataset": null,
+    "evidence": "..\\Pyramid_Kaggle_Full_V1_Upload\\all_cpu_preflight_final\\output\\pyramid-genia-all-23-final-source-cpu-preflight.log"
+  },
+  "O2_seed42": {
+    "status": "PASS",
+    "source_sha256": "a3fcb2ed6f8aa195aadfcb9d4b7390fe2e075ec95b40c2f66ee7679f1c9f1e0f",
+    "notebook": "https://www.kaggle.com/code/ngccunghunh/pyramid-genia-all-23-final-source-cpu-preflight",
+    "contextual_dataset": null,
+    "evidence": "..\\Pyramid_Kaggle_Full_V1_Upload\\all_cpu_preflight_final\\output\\pyramid-genia-all-23-final-source-cpu-preflight.log"
+  },
+  "O3_seed42": {
+    "status": "PASS",
+    "source_sha256": "a3fcb2ed6f8aa195aadfcb9d4b7390fe2e075ec95b40c2f66ee7679f1c9f1e0f",
+    "notebook": "https://www.kaggle.com/code/ngccunghunh/pyramid-genia-all-23-final-source-cpu-preflight",
+    "contextual_dataset": null,
+    "evidence": "..\\Pyramid_Kaggle_Full_V1_Upload\\all_cpu_preflight_final\\output\\pyramid-genia-all-23-final-source-cpu-preflight.log"
+  },
+  "B0_seed43": {
+    "status": "PASS",
+    "source_sha256": "a3fcb2ed6f8aa195aadfcb9d4b7390fe2e075ec95b40c2f66ee7679f1c9f1e0f",
+    "notebook": "https://www.kaggle.com/code/ngccunghunh/pyramid-genia-all-23-final-source-cpu-preflight",
+    "contextual_dataset": null,
+    "evidence": "..\\Pyramid_Kaggle_Full_V1_Upload\\all_cpu_preflight_final\\output\\pyramid-genia-all-23-final-source-cpu-preflight.log"
+  },
+  "R0_seed43": {
+    "status": "PASS",
+    "source_sha256": "a3fcb2ed6f8aa195aadfcb9d4b7390fe2e075ec95b40c2f66ee7679f1c9f1e0f",
+    "notebook": "https://www.kaggle.com/code/ngccunghunh/pyramid-genia-all-23-final-source-cpu-preflight",
+    "contextual_dataset": null,
+    "evidence": "..\\Pyramid_Kaggle_Full_V1_Upload\\all_cpu_preflight_final\\output\\pyramid-genia-all-23-final-source-cpu-preflight.log"
+  },
+  "R1_seed43": {
+    "status": "PASS",
+    "source_sha256": "a3fcb2ed6f8aa195aadfcb9d4b7390fe2e075ec95b40c2f66ee7679f1c9f1e0f",
+    "notebook": "https://www.kaggle.com/code/ngccunghunh/pyramid-genia-all-23-final-source-cpu-preflight",
+    "contextual_dataset": null,
+    "evidence": "..\\Pyramid_Kaggle_Full_V1_Upload\\all_cpu_preflight_final\\output\\pyramid-genia-all-23-final-source-cpu-preflight.log"
+  },
+  "O1_seed43": {
+    "status": "PASS",
+    "source_sha256": "a3fcb2ed6f8aa195aadfcb9d4b7390fe2e075ec95b40c2f66ee7679f1c9f1e0f",
+    "notebook": "https://www.kaggle.com/code/ngccunghunh/pyramid-genia-all-23-final-source-cpu-preflight",
+    "contextual_dataset": null,
+    "evidence": "..\\Pyramid_Kaggle_Full_V1_Upload\\all_cpu_preflight_final\\output\\pyramid-genia-all-23-final-source-cpu-preflight.log"
+  },
+  "O2_seed43": {
+    "status": "PASS",
+    "source_sha256": "a3fcb2ed6f8aa195aadfcb9d4b7390fe2e075ec95b40c2f66ee7679f1c9f1e0f",
+    "notebook": "https://www.kaggle.com/code/ngccunghunh/pyramid-genia-all-23-final-source-cpu-preflight",
+    "contextual_dataset": null,
+    "evidence": "..\\Pyramid_Kaggle_Full_V1_Upload\\all_cpu_preflight_final\\output\\pyramid-genia-all-23-final-source-cpu-preflight.log"
+  },
+  "O3_seed43": {
+    "status": "PASS",
+    "source_sha256": "a3fcb2ed6f8aa195aadfcb9d4b7390fe2e075ec95b40c2f66ee7679f1c9f1e0f",
+    "notebook": "https://www.kaggle.com/code/ngccunghunh/pyramid-genia-all-23-final-source-cpu-preflight",
+    "contextual_dataset": null,
+    "evidence": "..\\Pyramid_Kaggle_Full_V1_Upload\\all_cpu_preflight_final\\output\\pyramid-genia-all-23-final-source-cpu-preflight.log"
+  },
+  "B0_seed44": {
+    "status": "PASS",
+    "source_sha256": "a3fcb2ed6f8aa195aadfcb9d4b7390fe2e075ec95b40c2f66ee7679f1c9f1e0f",
+    "notebook": "https://www.kaggle.com/code/ngccunghunh/pyramid-genia-all-23-final-source-cpu-preflight",
+    "contextual_dataset": null,
+    "evidence": "..\\Pyramid_Kaggle_Full_V1_Upload\\all_cpu_preflight_final\\output\\pyramid-genia-all-23-final-source-cpu-preflight.log"
+  },
+  "R0_seed44": {
+    "status": "PASS",
+    "source_sha256": "a3fcb2ed6f8aa195aadfcb9d4b7390fe2e075ec95b40c2f66ee7679f1c9f1e0f",
+    "notebook": "https://www.kaggle.com/code/ngccunghunh/pyramid-genia-all-23-final-source-cpu-preflight",
+    "contextual_dataset": null,
+    "evidence": "..\\Pyramid_Kaggle_Full_V1_Upload\\all_cpu_preflight_final\\output\\pyramid-genia-all-23-final-source-cpu-preflight.log"
+  },
+  "R1_seed44": {
+    "status": "PASS",
+    "source_sha256": "a3fcb2ed6f8aa195aadfcb9d4b7390fe2e075ec95b40c2f66ee7679f1c9f1e0f",
+    "notebook": "https://www.kaggle.com/code/ngccunghunh/pyramid-genia-all-23-final-source-cpu-preflight",
+    "contextual_dataset": null,
+    "evidence": "..\\Pyramid_Kaggle_Full_V1_Upload\\all_cpu_preflight_final\\output\\pyramid-genia-all-23-final-source-cpu-preflight.log"
+  },
+  "O1_seed44": {
+    "status": "PASS",
+    "source_sha256": "a3fcb2ed6f8aa195aadfcb9d4b7390fe2e075ec95b40c2f66ee7679f1c9f1e0f",
+    "notebook": "https://www.kaggle.com/code/ngccunghunh/pyramid-genia-all-23-final-source-cpu-preflight",
+    "contextual_dataset": null,
+    "evidence": "..\\Pyramid_Kaggle_Full_V1_Upload\\all_cpu_preflight_final\\output\\pyramid-genia-all-23-final-source-cpu-preflight.log"
+  },
+  "O2_seed44": {
+    "status": "PASS",
+    "source_sha256": "a3fcb2ed6f8aa195aadfcb9d4b7390fe2e075ec95b40c2f66ee7679f1c9f1e0f",
+    "notebook": "https://www.kaggle.com/code/ngccunghunh/pyramid-genia-all-23-final-source-cpu-preflight",
+    "contextual_dataset": null,
+    "evidence": "..\\Pyramid_Kaggle_Full_V1_Upload\\all_cpu_preflight_final\\output\\pyramid-genia-all-23-final-source-cpu-preflight.log"
+  },
+  "O3_seed44": {
+    "status": "PASS",
+    "source_sha256": "a3fcb2ed6f8aa195aadfcb9d4b7390fe2e075ec95b40c2f66ee7679f1c9f1e0f",
+    "notebook": "https://www.kaggle.com/code/ngccunghunh/pyramid-genia-all-23-final-source-cpu-preflight",
+    "contextual_dataset": null,
+    "evidence": "..\\Pyramid_Kaggle_Full_V1_Upload\\all_cpu_preflight_final\\output\\pyramid-genia-all-23-final-source-cpu-preflight.log"
+  },
+  "A1_seed42": {
+    "status": "PASS",
+    "source_sha256": "a3fcb2ed6f8aa195aadfcb9d4b7390fe2e075ec95b40c2f66ee7679f1c9f1e0f",
+    "notebook": "https://www.kaggle.com/code/ngccunghunh/pyramid-genia-all-23-final-source-cpu-preflight",
+    "contextual_dataset": null,
+    "evidence": "..\\Pyramid_Kaggle_Full_V1_Upload\\all_cpu_preflight_final\\output\\pyramid-genia-all-23-final-source-cpu-preflight.log"
+  },
+  "A2_seed42": {
+    "status": "PASS",
+    "source_sha256": "a3fcb2ed6f8aa195aadfcb9d4b7390fe2e075ec95b40c2f66ee7679f1c9f1e0f",
+    "notebook": "https://www.kaggle.com/code/ngccunghunh/pyramid-genia-all-23-final-source-cpu-preflight",
+    "contextual_dataset": null,
+    "evidence": "..\\Pyramid_Kaggle_Full_V1_Upload\\all_cpu_preflight_final\\output\\pyramid-genia-all-23-final-source-cpu-preflight.log"
+  },
+  "A3_seed42": {
+    "status": "PASS",
+    "source_sha256": "a3fcb2ed6f8aa195aadfcb9d4b7390fe2e075ec95b40c2f66ee7679f1c9f1e0f",
+    "notebook": "https://www.kaggle.com/code/ngccunghunh/pyramid-genia-all-23-final-source-cpu-preflight",
+    "contextual_dataset": null,
+    "evidence": "..\\Pyramid_Kaggle_Full_V1_Upload\\all_cpu_preflight_final\\output\\pyramid-genia-all-23-final-source-cpu-preflight.log"
+  },
+  "A4_seed42": {
+    "status": "PASS",
+    "source_sha256": "a3fcb2ed6f8aa195aadfcb9d4b7390fe2e075ec95b40c2f66ee7679f1c9f1e0f",
+    "notebook": "https://www.kaggle.com/code/ngccunghunh/pyramid-genia-all-23-final-source-cpu-preflight",
+    "contextual_dataset": null,
+    "evidence": "..\\Pyramid_Kaggle_Full_V1_Upload\\all_cpu_preflight_final\\output\\pyramid-genia-all-23-final-source-cpu-preflight.log"
+  },
+  "A5_seed42": {
+    "status": "PASS",
+    "source_sha256": "a3fcb2ed6f8aa195aadfcb9d4b7390fe2e075ec95b40c2f66ee7679f1c9f1e0f",
+    "notebook": "https://www.kaggle.com/code/ngccunghunh/pyramid-genia-all-23-final-source-cpu-preflight",
+    "contextual_dataset": null,
+    "evidence": "..\\Pyramid_Kaggle_Full_V1_Upload\\all_cpu_preflight_final\\output\\pyramid-genia-all-23-final-source-cpu-preflight.log"
+  },
+  "T1_seed42": {
+    "status": "PASS",
+    "source_sha256": "a3fcb2ed6f8aa195aadfcb9d4b7390fe2e075ec95b40c2f66ee7679f1c9f1e0f",
+    "notebook": "https://www.kaggle.com/code/ngccunghunh/pyramid-genia-all-23-final-source-cpu-preflight",
+    "contextual_dataset": null,
+    "evidence": "..\\Pyramid_Kaggle_Full_V1_Upload\\all_cpu_preflight_final\\output\\pyramid-genia-all-23-final-source-cpu-preflight.log"
+  },
+  "T2_seed42": {
+    "status": "PASS",
+    "source_sha256": "a3fcb2ed6f8aa195aadfcb9d4b7390fe2e075ec95b40c2f66ee7679f1c9f1e0f",
+    "notebook": "https://www.kaggle.com/code/ngccunghunh/pyramid-genia-all-23-final-source-cpu-preflight",
+    "contextual_dataset": null,
+    "evidence": "..\\Pyramid_Kaggle_Full_V1_Upload\\all_cpu_preflight_final\\output\\pyramid-genia-all-23-final-source-cpu-preflight.log"
+  },
+  "B0_convergence_seed42": {
+    "status": "PASS",
+    "source_sha256": "a3fcb2ed6f8aa195aadfcb9d4b7390fe2e075ec95b40c2f66ee7679f1c9f1e0f",
+    "notebook": "https://www.kaggle.com/code/ngccunghunh/pyramid-genia-extension-12-cpu-preflight",
+    "kernel_version": 2,
+    "training_notebook": "https://www.kaggle.com/code/ngccunghunh/pyramid-genia-b0-convergence-seed42",
+    "evidence": "..\\Pyramid_Kaggle_Full_V1_Upload\\extension_12_cpu_preflight\\output\\extension_12_results.json",
+    "evidence_sha256": "e6fd92780eac130bd11c2cc319c7b3fc25ad03862c9e89a926c3ba82e4f0b8ba",
+    "notebook_cells_sha256": "b8b563ccb0ec185cf0450f6a5e34e07a3289ab4e86cde96524b7724e871dfe2f",
+    "contextual_dataset": null,
+    "checks": {
+      "run": "B0_seed42",
+      "device": "cpu",
+      "train_valid_loaded": true,
+      "forward_backward": true,
+      "word_frozen": true,
+      "checkpoint_roundtrip": true,
+      "test_evaluated": false,
+      "optimizer_steps": 0
+    }
+  },
+  "B0_convergence_seed43": {
+    "status": "PASS",
+    "source_sha256": "a3fcb2ed6f8aa195aadfcb9d4b7390fe2e075ec95b40c2f66ee7679f1c9f1e0f",
+    "notebook": "https://www.kaggle.com/code/ngccunghunh/pyramid-genia-extension-12-cpu-preflight",
+    "kernel_version": 2,
+    "training_notebook": "https://www.kaggle.com/code/ngccunghunh/pyramid-genia-b0-convergence-seed43",
+    "evidence": "..\\Pyramid_Kaggle_Full_V1_Upload\\extension_12_cpu_preflight\\output\\extension_12_results.json",
+    "evidence_sha256": "e6fd92780eac130bd11c2cc319c7b3fc25ad03862c9e89a926c3ba82e4f0b8ba",
+    "notebook_cells_sha256": "1d8d00afa61c05fb2733fdfb1ddd32e0a56d445878d48b16dca044f524cdb8e7",
+    "contextual_dataset": null,
+    "checks": {
+      "run": "B0_seed43",
+      "device": "cpu",
+      "train_valid_loaded": true,
+      "forward_backward": true,
+      "word_frozen": true,
+      "checkpoint_roundtrip": true,
+      "test_evaluated": false,
+      "optimizer_steps": 0
+    }
+  },
+  "B0_convergence_seed44": {
+    "status": "PASS",
+    "source_sha256": "a3fcb2ed6f8aa195aadfcb9d4b7390fe2e075ec95b40c2f66ee7679f1c9f1e0f",
+    "notebook": "https://www.kaggle.com/code/ngccunghunh/pyramid-genia-extension-12-cpu-preflight",
+    "kernel_version": 2,
+    "training_notebook": "https://www.kaggle.com/code/ngccunghunh/pyramid-genia-b0-convergence-seed44",
+    "evidence": "..\\Pyramid_Kaggle_Full_V1_Upload\\extension_12_cpu_preflight\\output\\extension_12_results.json",
+    "evidence_sha256": "e6fd92780eac130bd11c2cc319c7b3fc25ad03862c9e89a926c3ba82e4f0b8ba",
+    "notebook_cells_sha256": "bda5cce490637df55a9add8539a0908fe9a4363e09d26abbe94f792b2ac0f8dc",
+    "contextual_dataset": null,
+    "checks": {
+      "run": "B0_seed44",
+      "device": "cpu",
+      "train_valid_loaded": true,
+      "forward_backward": true,
+      "word_frozen": true,
+      "checkpoint_roundtrip": true,
+      "test_evaluated": false,
+      "optimizer_steps": 0
+    }
+  },
+  "Full_L4_noLM_seed42": {
+    "status": "PASS",
+    "source_sha256": "a3fcb2ed6f8aa195aadfcb9d4b7390fe2e075ec95b40c2f66ee7679f1c9f1e0f",
+    "notebook": "https://www.kaggle.com/code/ngccunghunh/pyramid-genia-extension-12-cpu-preflight",
+    "kernel_version": 2,
+    "training_notebook": "https://www.kaggle.com/code/ngccunghunh/pyramid-genia-full-l4-nolm-seed42",
+    "evidence": "..\\Pyramid_Kaggle_Full_V1_Upload\\extension_12_cpu_preflight\\output\\extension_12_results.json",
+    "evidence_sha256": "e6fd92780eac130bd11c2cc319c7b3fc25ad03862c9e89a926c3ba82e4f0b8ba",
+    "notebook_cells_sha256": "d35c0598807f30a3399f6548f01734a29b6777b7ebdc79fbb0b9ab5bdf63394f",
+    "contextual_dataset": null,
+    "checks": {
+      "run": "Full_L4_noLM_seed42",
+      "device": "cpu",
+      "train_valid_loaded": true,
+      "forward_backward": true,
+      "word_frozen": true,
+      "checkpoint_roundtrip": true,
+      "test_evaluated": false,
+      "optimizer_steps": 0
+    }
+  },
+  "Full_L4_noLM_seed43": {
+    "status": "PASS",
+    "source_sha256": "a3fcb2ed6f8aa195aadfcb9d4b7390fe2e075ec95b40c2f66ee7679f1c9f1e0f",
+    "notebook": "https://www.kaggle.com/code/ngccunghunh/pyramid-genia-extension-12-cpu-preflight",
+    "kernel_version": 2,
+    "training_notebook": "https://www.kaggle.com/code/ngccunghunh/pyramid-genia-full-l4-nolm-seed43",
+    "evidence": "..\\Pyramid_Kaggle_Full_V1_Upload\\extension_12_cpu_preflight\\output\\extension_12_results.json",
+    "evidence_sha256": "e6fd92780eac130bd11c2cc319c7b3fc25ad03862c9e89a926c3ba82e4f0b8ba",
+    "notebook_cells_sha256": "651c2e42a4a144f479ae44a7195a1440ab64f7fd68eb22f62fa824d864fa1a2e",
+    "contextual_dataset": null,
+    "checks": {
+      "run": "Full_L4_noLM_seed43",
+      "device": "cpu",
+      "train_valid_loaded": true,
+      "forward_backward": true,
+      "word_frozen": true,
+      "checkpoint_roundtrip": true,
+      "test_evaluated": false,
+      "optimizer_steps": 0
+    }
+  },
+  "Full_L4_noLM_seed44": {
+    "status": "PASS",
+    "source_sha256": "a3fcb2ed6f8aa195aadfcb9d4b7390fe2e075ec95b40c2f66ee7679f1c9f1e0f",
+    "notebook": "https://www.kaggle.com/code/ngccunghunh/pyramid-genia-extension-12-cpu-preflight",
+    "kernel_version": 2,
+    "training_notebook": "https://www.kaggle.com/code/ngccunghunh/pyramid-genia-full-l4-nolm-seed44",
+    "evidence": "..\\Pyramid_Kaggle_Full_V1_Upload\\extension_12_cpu_preflight\\output\\extension_12_results.json",
+    "evidence_sha256": "e6fd92780eac130bd11c2cc319c7b3fc25ad03862c9e89a926c3ba82e4f0b8ba",
+    "notebook_cells_sha256": "85eecb39b6130e96584a1b535d9421f6dfeb432581deffb1eca143560bfa019d",
+    "contextual_dataset": null,
+    "checks": {
+      "run": "Full_L4_noLM_seed44",
+      "device": "cpu",
+      "train_valid_loaded": true,
+      "forward_backward": true,
+      "word_frozen": true,
+      "checkpoint_roundtrip": true,
+      "test_evaluated": false,
+      "optimizer_steps": 0
+    }
+  },
+  "Full_L8_noLM_seed42": {
+    "status": "PASS",
+    "source_sha256": "a3fcb2ed6f8aa195aadfcb9d4b7390fe2e075ec95b40c2f66ee7679f1c9f1e0f",
+    "notebook": "https://www.kaggle.com/code/ngccunghunh/pyramid-genia-extension-12-cpu-preflight",
+    "kernel_version": 2,
+    "training_notebook": "https://www.kaggle.com/code/ngccunghunh/pyramid-genia-full-l8-nolm-seed42",
+    "evidence": "..\\Pyramid_Kaggle_Full_V1_Upload\\extension_12_cpu_preflight\\output\\extension_12_results.json",
+    "evidence_sha256": "e6fd92780eac130bd11c2cc319c7b3fc25ad03862c9e89a926c3ba82e4f0b8ba",
+    "notebook_cells_sha256": "e9e0f15c6f1850850bff8e163045a274db2079156b4f763dfde4bd2fd8a17127",
+    "contextual_dataset": null,
+    "checks": {
+      "run": "Full_L8_noLM_seed42",
+      "device": "cpu",
+      "train_valid_loaded": true,
+      "forward_backward": true,
+      "word_frozen": true,
+      "checkpoint_roundtrip": true,
+      "test_evaluated": false,
+      "optimizer_steps": 0
+    }
+  },
+  "Full_L8_noLM_seed43": {
+    "status": "PASS",
+    "source_sha256": "a3fcb2ed6f8aa195aadfcb9d4b7390fe2e075ec95b40c2f66ee7679f1c9f1e0f",
+    "notebook": "https://www.kaggle.com/code/ngccunghunh/pyramid-genia-extension-12-cpu-preflight",
+    "kernel_version": 2,
+    "training_notebook": "https://www.kaggle.com/code/ngccunghunh/pyramid-genia-full-l8-nolm-seed43",
+    "evidence": "..\\Pyramid_Kaggle_Full_V1_Upload\\extension_12_cpu_preflight\\output\\extension_12_results.json",
+    "evidence_sha256": "e6fd92780eac130bd11c2cc319c7b3fc25ad03862c9e89a926c3ba82e4f0b8ba",
+    "notebook_cells_sha256": "727a8624f17303f915d367acca1041d33fecd29b658916cc5ed249fa6a110385",
+    "contextual_dataset": null,
+    "checks": {
+      "run": "Full_L8_noLM_seed43",
+      "device": "cpu",
+      "train_valid_loaded": true,
+      "forward_backward": true,
+      "word_frozen": true,
+      "checkpoint_roundtrip": true,
+      "test_evaluated": false,
+      "optimizer_steps": 0
+    }
+  },
+  "Full_L8_noLM_seed44": {
+    "status": "PASS",
+    "source_sha256": "a3fcb2ed6f8aa195aadfcb9d4b7390fe2e075ec95b40c2f66ee7679f1c9f1e0f",
+    "notebook": "https://www.kaggle.com/code/ngccunghunh/pyramid-genia-extension-12-cpu-preflight",
+    "kernel_version": 2,
+    "training_notebook": "https://www.kaggle.com/code/ngccunghunh/pyramid-genia-full-l8-nolm-seed44",
+    "evidence": "..\\Pyramid_Kaggle_Full_V1_Upload\\extension_12_cpu_preflight\\output\\extension_12_results.json",
+    "evidence_sha256": "e6fd92780eac130bd11c2cc319c7b3fc25ad03862c9e89a926c3ba82e4f0b8ba",
+    "notebook_cells_sha256": "0beda3e4283bb3d8e5ed1e6a1d6e2b0d8ba832e34ed7f55fc0881a74c6353154",
+    "contextual_dataset": null,
+    "checks": {
+      "run": "Full_L8_noLM_seed44",
+      "device": "cpu",
+      "train_valid_loaded": true,
+      "forward_backward": true,
+      "word_frozen": true,
+      "checkpoint_roundtrip": true,
+      "test_evaluated": false,
+      "optimizer_steps": 0
+    }
+  },
+  "Full_L32_noLM_seed42": {
+    "status": "PASS",
+    "source_sha256": "a3fcb2ed6f8aa195aadfcb9d4b7390fe2e075ec95b40c2f66ee7679f1c9f1e0f",
+    "notebook": "https://www.kaggle.com/code/ngccunghunh/pyramid-genia-extension-12-cpu-preflight",
+    "kernel_version": 2,
+    "training_notebook": "https://www.kaggle.com/code/ngccunghunh/pyramid-genia-full-l32-nolm-seed42",
+    "evidence": "..\\Pyramid_Kaggle_Full_V1_Upload\\extension_12_cpu_preflight\\output\\extension_12_results.json",
+    "evidence_sha256": "e6fd92780eac130bd11c2cc319c7b3fc25ad03862c9e89a926c3ba82e4f0b8ba",
+    "notebook_cells_sha256": "3f17d7d9e586d525de613c2ffcadd87b27da6da6f11f4de9491bce053ea316a8",
+    "contextual_dataset": null,
+    "checks": {
+      "run": "Full_L32_noLM_seed42",
+      "device": "cpu",
+      "train_valid_loaded": true,
+      "forward_backward": true,
+      "word_frozen": true,
+      "checkpoint_roundtrip": true,
+      "test_evaluated": false,
+      "optimizer_steps": 0
+    }
+  },
+  "Full_L32_noLM_seed43": {
+    "status": "PASS",
+    "source_sha256": "a3fcb2ed6f8aa195aadfcb9d4b7390fe2e075ec95b40c2f66ee7679f1c9f1e0f",
+    "notebook": "https://www.kaggle.com/code/ngccunghunh/pyramid-genia-extension-12-cpu-preflight",
+    "kernel_version": 2,
+    "training_notebook": "https://www.kaggle.com/code/ngccunghunh/pyramid-genia-full-l32-nolm-seed43",
+    "evidence": "..\\Pyramid_Kaggle_Full_V1_Upload\\extension_12_cpu_preflight\\output\\extension_12_results.json",
+    "evidence_sha256": "e6fd92780eac130bd11c2cc319c7b3fc25ad03862c9e89a926c3ba82e4f0b8ba",
+    "notebook_cells_sha256": "784c3068b905de2cf7cc2739eabde848edd78ac94f96326159d21cbf2a5bb76b",
+    "contextual_dataset": null,
+    "checks": {
+      "run": "Full_L32_noLM_seed43",
+      "device": "cpu",
+      "train_valid_loaded": true,
+      "forward_backward": true,
+      "word_frozen": true,
+      "checkpoint_roundtrip": true,
+      "test_evaluated": false,
+      "optimizer_steps": 0
+    }
+  },
+  "Full_L32_noLM_seed44": {
+    "status": "PASS",
+    "source_sha256": "a3fcb2ed6f8aa195aadfcb9d4b7390fe2e075ec95b40c2f66ee7679f1c9f1e0f",
+    "notebook": "https://www.kaggle.com/code/ngccunghunh/pyramid-genia-extension-12-cpu-preflight",
+    "kernel_version": 2,
+    "training_notebook": "https://www.kaggle.com/code/ngccunghunh/pyramid-genia-full-l32-nolm-seed44",
+    "evidence": "..\\Pyramid_Kaggle_Full_V1_Upload\\extension_12_cpu_preflight\\output\\extension_12_results.json",
+    "evidence_sha256": "e6fd92780eac130bd11c2cc319c7b3fc25ad03862c9e89a926c3ba82e4f0b8ba",
+    "notebook_cells_sha256": "3dfa5206bccdcb4fd278e1107547f3adecd8a43565d74797dd4ae1aa7b95c7bb",
+    "contextual_dataset": null,
+    "checks": {
+      "run": "Full_L32_noLM_seed44",
+      "device": "cpu",
+      "train_valid_loaded": true,
+      "forward_backward": true,
+      "word_frozen": true,
+      "checkpoint_roundtrip": true,
+      "test_evaluated": false,
+      "optimizer_steps": 0
+    }
+  }
+}
