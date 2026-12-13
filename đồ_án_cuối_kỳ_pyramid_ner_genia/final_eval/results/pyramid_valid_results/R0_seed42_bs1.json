@@ -1,0 +1,36 @@
+{
+  "split": "VALID",
+  "protocol": "protocol_clean_v1",
+  "checkpoint": "/kaggle/input/datasets/nhtminhhunh/pyramid-genia-valid-throughput-input/ckpts/R0_seed42/best_valid",
+  "checkpoint_sha256": "4f4b4fbc15221130fb180638c9b8f88a73210d906077dd82830a35c51017ae64",
+  "valid_sha256": "1c3d4bb3166f8a89f47bdbaff3f8e3789c6d4ac0c5035a1adaafe4663f5a9a92",
+  "model": "PyramidNestNER",
+  "L": 16,
+  "batch_size": 1,
+  "device": "cuda:0",
+  "warmup_batches": 1,
+  "repeats": 3,
+  "timing": "model.predict_step only; excludes DataLoader/collation",
+  "seconds_per_repeat": [
+    15.865220643007206,
+    15.821425266997949,
+    15.89413760400521
+  ],
+  "sentences": 1649,
+  "tokens": 42334,
+  "sentences_per_second_median": 103.93804392041767,
+  "tokens_per_second_median": 2668.35242651726,
+  "manifest_sha": "306a7ca291241d762bfec5ea9fd744362990ec3cd13df88f372e9943299c234a",
+  "environment": {
+    "gpu": "Tesla T4",
+    "torch": "2.11.0+cu130",
+    "CUDA": "13.0",
+    "python": "3.13.16",
+    "numpy": "2.1.3",
+    "transformers": "5.20.2",
+    "cudnn": 92700,
+    "driver": "580.178.04"
+  },
+  "run_id": "R0_seed42",
+  "job_seconds": 51.93840802799991
+}
