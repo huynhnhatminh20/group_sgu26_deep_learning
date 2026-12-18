@@ -12,25 +12,19 @@
 
 Do giới hạn dung lượng tệp trên GitHub, bộ dữ liệu và checkpoints mô hình đã được tách riêng thành 2 repository công khai trên Hugging Face Hub:
 
-* **Dataset Repository (Dữ liệu GENIA V1 & Embeddings):** [https://huggingface.co/datasets/NhatMinh20/pyramid-ner-genia](https://huggingface.co/datasets/NhatMinh20/pyramid-ner-genia)
+* **Dataset Repository (Dữ liệu GENIA V1):** [https://huggingface.co/datasets/NhatMinh20/pyramid-ner-genia](https://huggingface.co/datasets/NhatMinh20/pyramid-ner-genia)
   * `datasets/protocol_clean_v1/` (7 file, ~13.72 MB): `train.GENIA.json`, `valid.GENIA.json`, `test.GENIA.json`, `build_manifest.json`, `moves.json`, `sentence_map.json`, `SHA256SUMS.protocol_v1.txt`.
-  * `BioWordVec/` (1 file, ~1.80 GB): `bio_embedding_extrinsic` (PubMed + MeSH extrinsic 200d).
-  * `test_contextual/` (6 file, ~1.92 GB): `H1.pkl`–`H5.pkl` và `test_contextual_manifest.json` cho đánh giá TEST các cấu hình LM `H1–H6`.
 * **Model Repository (Checkpoints đã huấn luyện):** [https://huggingface.co/NhatMinh20/pyramid-ner-genia](https://huggingface.co/NhatMinh20/pyramid-ner-genia)
   * `checkpoints/` (290 file, ~688.22 MB): Trọng số `best_valid.pt`, bộ từ vựng (`*.vocab.pkl`, `*.char_vocab.pkl`, `*.tag_vocab.pkl`), lịch sử huấn luyện (`best_valid.history.json`) và `run_manifest.json`.
 
-### Hướng dẫn tải Dữ liệu, Embeddings & Checkpoints về máy
+### Hướng dẫn tải Dữ liệu & Checkpoints về máy
 Sau khi clone repository và cài đặt thư viện (`pip install -r requirements.txt` hoặc `huggingface_hub`), chạy lệnh sau ngay tại thư mục đồ án:
 
 ```bash
 # 1. Tải bộ dữ liệu protocol_clean_v1 từ Dataset Repo vào datasets/protocol_clean_v1
 huggingface-cli download NhatMinh20/pyramid-ner-genia --repo-type dataset --include "datasets/protocol_clean_v1/*" --local-dir .
 
-# 2. Tải BioWordVec 200d và test_contextual (nếu cần chạy lại toàn bộ đánh giá H1-H6)
-huggingface-cli download NhatMinh20/pyramid-ner-genia --repo-type dataset --include "BioWordVec/*" --local-dir ..
-huggingface-cli download NhatMinh20/pyramid-ner-genia --repo-type dataset --include "test_contextual/*" --local-dir ./final_eval
-
-# 3. Tải toàn bộ checkpoints từ Model Repo vào final_eval/checkpoints
+# 2. Tải toàn bộ checkpoints từ Model Repo vào final_eval/checkpoints
 huggingface-cli download NhatMinh20/pyramid-ner-genia --repo-type model --include "checkpoints/*" --local-dir ./final_eval
 ```
 
@@ -52,8 +46,12 @@ Kết quả đánh giá chính thức (Exact-Match Micro Precision / Recall / F1
 | **RQ1** | `B0_convergence` | `JuLayeredBiLSTMCRF` | 3 | 76.19 | 69.50 | **72.69 ± 0.21** |
 | **RQ1/RQ2** | `R0_Basic_L16` | `PyramidNestNER` ($L=16$) | 3 | 78.11 | 75.08 | **76.56 ± 0.34** |
 | **RQ1/RQ2** | `R1_Full_L16` | `BiPyramidNestNER` ($L=16$) | 3 | 78.21 | 74.10 | **76.10 ± 0.65** |
-| **RQ2** | `O1_Basic_L4` / `O2_Basic_L8` / `O3_Basic_L32` | `PyramidNestNER` ($L=4, 8, 32$) | 3 | — | — | **76.00 / 76.41 / 76.37** |
-| **RQ2** | `Full_L4` / `Full_L8` / `Full_L32` | `BiPyramidNestNER` ($L=4, 8, 32$) | 3 | — | — | **76.30 / 76.22 / 76.44** |
+| **RQ2** | `O1_Basic_L4` | `PyramidNestNER` ($L=4$) | 3 | 77.94 | 74.18 | **76.00 ± 0.21** |
+| **RQ2** | `O2_Basic_L8` | `PyramidNestNER` ($L=8$) | 3 | 78.69 | 74.26 | **76.41 ± 0.52** |
+| **RQ2** | `O3_Basic_L32` | `PyramidNestNER` ($L=32$) | 3 | 77.55 | 75.21 | **76.37 ± 0.19** |
+| **RQ2** | `Full_L4` | `BiPyramidNestNER` ($L=4$) | 3 | 77.38 | 75.27 | **76.30 ± 0.23** |
+| **RQ2** | `Full_L8` | `BiPyramidNestNER` ($L=8$) | 3 | 77.60 | 74.89 | **76.22 ± 0.07** |
+| **RQ2** | `Full_L32` | `BiPyramidNestNER` ($L=32$) | 3 | 77.94 | 75.00 | **76.44 ± 0.34** |
 | **RQ3 (LM)** | `H1` (+BioBERT) | `PyramidNestNER` ($L=16$) | 1 | 79.46 | 76.87 | **78.15** |
 | **RQ3 (LM)** | `H2` (+ALBERT) | `PyramidNestNER` ($L=16$) | 1 | 79.91 | 75.63 | **77.71** |
 | **RQ3 (LM)** | `H3` (+BioBERT + Flair) | `PyramidNestNER` ($L=16$) | 1 | 79.13 | 78.24 | **78.68** |
