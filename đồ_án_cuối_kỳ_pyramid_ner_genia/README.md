@@ -16,6 +16,7 @@ Do giới hạn dung lượng tệp trên GitHub, bộ dữ liệu và checkpoin
   * `datasets/protocol_clean_v1/` (7 file, ~13.72 MB): `train.GENIA.json`, `valid.GENIA.json`, `test.GENIA.json`, `build_manifest.json`, `moves.json`, `sentence_map.json`, `SHA256SUMS.protocol_v1.txt`.
 * **Model Repository (Checkpoints đã huấn luyện):** [https://huggingface.co/NhatMinh20/pyramid-ner-genia](https://huggingface.co/NhatMinh20/pyramid-ner-genia)
   * `checkpoints/` (290 file, ~688.22 MB): Trọng số `best_valid.pt`, bộ từ vựng (`*.vocab.pkl`, `*.char_vocab.pkl`, `*.tag_vocab.pkl`), lịch sử huấn luyện (`best_valid.history.json`) và `run_manifest.json`.
+* **Weights & Biases (Logs & Biểu đồ huấn luyện 40 lượt chạy):** [https://wandb.ai/huynhnhatminh20102005-sai-gon-university-/Pyramid](https://wandb.ai/huynhnhatminh20102005-sai-gon-university-/Pyramid)
 
 ### Hướng dẫn tải Dữ liệu & Checkpoints về máy
 Sau khi clone repository và cài đặt thư viện (`pip install -r requirements.txt` hoặc `huggingface_hub`), chạy lệnh sau ngay tại thư mục đồ án:
@@ -82,8 +83,8 @@ Kết quả đánh giá chính thức (Exact-Match Micro Precision / Recall / F1
 │   └── benchmark_valid/           # Đo throughput trên GPU T4
 ├── excel/                         # Workbook tổng hợp thực nghiệm (GENIA_Experiments.xlsx) & logs chẩn đoán
 ├── final_eval/                    # Script đánh giá cuối cùng trên tập TEST & bảng kết quả (summary.csv)
-├── reports/                       # Paper gốc ACL 2020 & tài liệu audit rò rỉ dữ liệu V1
-├── Báo cáo/                       # Báo cáo LaTeX/PDF (bao_cao.pdf), Slide thuyết trình (slide.pdf)
+├── demo_ui/                       # Ứng dụng Streamlit suy luận trực tiếp & trực quan hóa Heat Map Gradient 2D
+├── Báo cáo/                       # Báo cáo LaTeX/PDF (report.pdf), Slide (slide.pptx), Poster & hình ảnh minh họa
 ├── requirements.txt               # Danh sách thư viện môi trường
 └── .gitignore                     # Loại trừ file checkpoint nặng (.pt, .pkl) và cache
 ```
