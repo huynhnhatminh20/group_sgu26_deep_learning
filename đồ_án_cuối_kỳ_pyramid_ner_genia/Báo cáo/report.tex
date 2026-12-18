@@ -1,0 +1,1002 @@
+%\documentclass[12pt,a4paper]{report}
+\documentclass[12pt,a4paper,openany]{report}
+\usepackage[utf8]{vietnam}
+\usepackage{amsmath, amsthm, amssymb,latexsym,amscd,amsfonts,enumerate}
+\usepackage[top=3.5cm, bottom=3.0cm, left=3cm, right=3.0cm]{geometry} 
+\usepackage{color, fancyhdr, graphicx, wrapfig}
+\usepackage[unicode]{hyperref}
+\usepackage[vietnamese]{babel}
+\usepackage{amsthm}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{graphicx} 
+\usepackage{titling}
+\usepackage{secdot}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usepackage{array}
+\usepackage{float}
+\usepackage{caption}
+\usetikzlibrary{calc}
+\usepackage{longtable}
+\usepackage{indentfirst}
+\usepackage{fancyhdr}
+\usepackage{exscale,relsize,makeidx}
+\usepackage[T5]{fontenc}
+\usepackage{makecell}
+\usepackage{listings}
+\usepackage{minted}
+\usepackage{tikz}
+\usepackage[utf8]{inputenc}
+\usepackage{vietnam}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{ragged2e}
+\usepackage[font=small,labelfont=bf,justification=centering]{caption}
+\usepackage{multicol}
+\usepackage{tocbibind}
+\renewcommand{\thechapter}{\Roman{chapter}} % Chương La Mã
+\renewcommand{\thesection}{\arabic{chapter}.\arabic{section}} % Mục bình thường
+\renewcommand{\thesubsection}{\arabic{chapter}.\arabic{section}.\arabic{subsection}}
+\renewcommand{\thefigure}{\arabic{chapter}.\arabic{figure}}
+\renewcommand{\thetable}{\arabic{chapter}.\arabic{table}}
+\newcommand{\subhead}[1]{\par\medskip\noindent\textbf{#1}\enspace\ignorespaces}
+
+%\pagestyle{fancy}
+\renewcommand{\headrulewidth}{1,2pt} 			
+\renewcommand{\footrulewidth}{1,2pt}
+
+\newcommand{\dstc}[2]
+{
+\newdimen\stringwidth\setbox0=\hbox{#1}
+\stringwidth=\wd0
+\hspace*{-\parindent}\hspace*{.5\textwidth}\hspace*{-.5\wd0}#1\hfill #2\bigskip
+
+}  
+
+\makeatletter
+\renewcommand*\l@chapter[2]{%
+  \ifnum \c@tocdepth >\m@ne
+    \addpenalty{-\@highpenalty}%
+    \vskip 1.0em \@plus\p@
+    \setlength\@tempdima{2.6em}%
+    \begingroup
+      \parindent \z@ \rightskip \@pnumwidth
+      \parfillskip -\@pnumwidth
+      \leavevmode \bfseries
+      \advance\leftskip\@tempdima
+      \hskip -\leftskip
+      #1\nobreak\hfil \nobreak\hb@xt@\@pnumwidth{\hss #2}\par
+      \penalty\@highpenalty
+    \endgroup
+  \fi}
+\makeatother
+\usepackage{scrextend}
+\fancyhf{}
+\lhead{}
+\chead{\thepage}
+\rhead{}
+\cfoot{}
+\rfoot{}
+\lfoot{}
+\pagestyle{fancy}
+\renewcommand{\headrulewidth}{1pt}
+\addto\captionsvietnamese{\renewcommand{\listfigurename}{Danh sách hình ảnh}}
+%\changefontsizes{13pt}
+
+\numberwithin{equation}{section}   % thêm dòng này vào phần preamble
+
+\begin{document} 
+\begin{titlepage}
+\begin{tikzpicture}[remember picture, overlay]
+\draw[line width = 1.5pt] ($(current page.north west) + (1in,-1.2in)$) rectangle ($(current page.south east) + (-1in,1.2in)$);
+\end{tikzpicture}
+\centering
+\textbf{ỦY BAN NHÂN DÂN THÀNH PHỐ HỒ CHÍ MINH\smallskip\\
+TRƯỜNG ĐẠI HỌC SÀI GÒN}\par
+\rule{5cm}{0.5pt}\par
+\begin{figure}[h]
+\centering
+\includegraphics[width=3cm]{dhsg.jpg}
+
+\end{figure}
+
+\vspace{1cm}
+{\huge\textbf{ \hspace{0.1cm} BÁO CÁO MÔN HỌC\\ HỌC SÂU }\par}
+\vspace{1.5cm}
+{\LARGE\textbf{NHẬN DẠNG THỰC THỂ LỒNG NHAU TRONG VĂN BẢN Y SINH GENIA VỚI KIẾN TRÚC PHÂN TẦNG PYRAMID}\par}
+\vspace{2cm}
+\Large{\rightline{{Giảng viên hướng dẫn: TS.  Đỗ Như Tài}\hspace{3.4cm}}\rightline{{Khoa Toán - Ứng dụng}\hspace{7.5cm}}\rightline{{Ngành: Khoa học dữ liệu - DDU1231}\hspace{4.1cm}}\rightline{{Sinh viên thực hiện : Huỳnh Nhật Minh}\hspace{3.2cm}}}	
+\vspace{2cm}
+%\vfill
+{\large\textbf{Thành phố Hồ Chí Minh, tháng 12 năm 2026}}
+
+\end{titlepage}
+\pagenumbering{roman}\chapter*{Lời cảm ơn}
+Chúng em xin chân thành cảm ơn thầy TS. Đỗ Như Tài đã tận tình giảng dạy, hướng dẫn và hỗ trợ chúng em trong suốt quá trình học tập và thực hiện báo cáo môn học. Những kiến thức và góp ý của thầy đã giúp chúng em hiểu rõ hơn về nội dung bài báo cũng như hoàn thiện bài báo cáo một cách tốt hơn. Chúng em xin gửi đến thầy lời tri ân sâu sắc và kính chúc thầy luôn dồi dào sức khỏe, thành công trong công tác giảng dạy và nghiên cứu.
+\chapter*{Tóm tắt}
+Trong xử lý ngôn ngữ tự nhiên (NLP), bài toán nhận dạng thực thể lồng nhau (Nested NER) đặt ra thách thức về mặt kiến trúc mạng nơ-ron khi một thực thể ngắn có thể nằm gọn bên trong một thực thể dài hơn trên cùng chuỗi token, khiến sơ đồ gán nhãn chuỗi phẳng (flat BIO) truyền thống bị xung đột nhãn. Để nghiên cứu và kiểm chứng năng lực mô hình hóa cấu trúc phân cấp này, đồ án sử dụng bộ dữ liệu chuẩn GENIA làm tập đánh giá thực nghiệm (benchmark) với năm loại thực thể ở mức token. Trọng tâm nghiên cứu gồm hai hướng: (1) so sánh công bằng giữa mô hình phân tầng động từ trong ra ngoài (Layered BiLSTM--CRF của Ju và cộng sự) và mô hình kim tự tháp đa tầng (Pyramid của Wang và cộng sự) trên cùng cách chia dữ liệu và bộ chấm điểm; (2) khảo sát ảnh hưfởnfg của nhánh truyền ngược (Inverse Pyramid), độ sâu $L \in \{4,8,16,32\}$ cũng như các bộ biểu diễn ngôn ngữ tiền huấn luyện đến độ chính xác và tốc độ suy luận.
+
+Toàn bộ 40 lượt huấn luyện (22 cấu hình) sử dụng chung bảng embedding 200 chiều cố định (BioWordVec) cho miền từ vựng của tập benchmark và lựa chọn mô hình dựa trên tập VALID trước khi đánh giá trên tập TEST. Kết quả cho thấy trên cùng tập TEST, Pyramid-Full ($L=16$) đạt Micro-F1 trung bình 76,10\% và Pyramid-Basic đạt 76,56\%, cao hơn đáng kể so với mức 72,69\% của mô hình nền Ju BiLSTM--CRF. Khi tăng độ sâu $L$, Pyramid-Basic đạt đỉnh tại $L=16$ còn Pyramid-Full đạt đỉnh tại $L=32$, đi kèm với sự suy giảm thông lượng xử lý. Bên cạnh thực nghiệm định lượng, đồ án xây dựng ứng dụng demo trực quan kèm Heat Map Gradient (\texttt{Span $\times$ Token}) để phân tích độ nhạy theo từng token đối với các thực thể lồng nhau.\\[0.4em]
+\textbf{Từ khóa}: Xử lý ngôn ngữ tự nhiên, nhận dạng thực thể lồng nhau (Nested NER), Pyramid, BiLSTM--CRF, GENIA benchmark, Heat Map Gradient.
+
+
+\chapter*{Bảng đóng góp}
+
+Báo cáo môn học Học sâu được thực hiện hoàn toàn bởi cá nhân với phân công và tỷ lệ đóng góp cụ thể như sau:
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|c|l|c|p{5.5cm}|c|}
+\hline
+\textbf{STT} & \textbf{Họ và tên} & \textbf{MSSV} & \textbf{Nội dung thực hiện} & \textbf{Đóng góp} \\
+\hline
+1 & Huỳnh Nhật Minh & 3123580025 & Khảo sát tài liệu; tiền xử lý GENIA V1; triển khai và thực nghiệm mô hình B0, Pyramid (mã nguồn lấy từ repo chính); xây dựng Demo, Heat Map Gradient và hoàn thiện báo cáo. & 100\% \\
+\hline
+\multicolumn{4}{|r|}{\textbf{Tổng cộng}} & \textbf{100\%} \\
+\hline
+\end{tabular}
+\end{center}
+
+
+\medskip
+\noindent\textbf{Khai báo sử dụng AI:} Mã nguồn mô hình được lấy từ repo chính. Trong quá trình thực hiện, em có sử dụng công cụ AI để hỗ trợ viết code và tìm tài liệu.
+\tableofcontents\listoffigures\listoftables
+\chapter*{Danh mục từ viết tắt}\addcontentsline{toc}{chapter}{Danh mục từ viết tắt}
+\begin{tabular}{@{}ll@{}}\toprule Ký hiệu & Ý nghĩa\\\midrule NER & Nhận dạng thực thể có tên (Named Entity Recognition)\\
+BIO & Sơ đồ gán nhãn Bắt đầu / Bên trong / Ngoài thực thể\\
+BiLSTM & Mạng bộ nhớ dài-ngắn hạn hai chiều\\
+CRF & Trường ngẫu nhiên có điều kiện (Conditional Random Field)\\
+LM & Mô hình ngôn ngữ (Language Model)\\
+OOV & Từ ngoài từ vựng (Out-Of-Vocabulary)\\
+SD & Độ lệch chuẩn mẫu\\
+VALID / TEST & Tập thẩm định (chọn checkpoint) / Tập kiểm tra cuối\\
+TP / FP / FN & Dương tính thật / Dương tính giả / Âm tính giả\\\bottomrule\end{tabular}\clearpage\pagenumbering{arabic}
+
+\chapter{Tổng quan đề tài}
+
+\section{Bối cảnh và phát biểu bài toán}
+Trong xử lý ngôn ngữ tự nhiên (NLP) và trích xuất thông tin, nhận dạng thực thể có tên (NER) là bài toán nền tảng nhằm định vị và phân loại các cụm từ mang ngữ nghĩa trong văn bản. Tuy nhiên, trong ngôn ngữ tự nhiên (từ văn bản tin tức, pháp lý đến văn bản khoa học), một cụm danh từ biểu diễn thực thể dài thường bao chứa các thực thể ngắn hơn bên trong. Chẳng hạn, trong tập dữ liệu chuẩn GENIA, cụm \emph{“mouse interleukin-2 receptor alpha gene”} là một thực thể (\texttt{DNA}), nhưng ngay bên trong nó lại chứa thực thể con \emph{“interleukin-2”} (\texttt{protein}). Nếu bộ giải mã chỉ giữ cụm dài nhất hoặc chỉ giữ từ ngắn nhất, cấu trúc thông tin phân cấp sẽ bị mất mát \cite{genia,wang}.
+
+Về mặt hình thức trong Khoa học máy tính, cho chuỗi đầu vào gồm $T$ token $x = (x_0, x_1, \ldots, x_{T-1})$ và tập nhãn phân loại $C$ (ví dụ 5 nhãn chuẩn hóa của bộ benchmark GENIA: \texttt{DNA}, \texttt{RNA}, \texttt{protein}, \texttt{cell\_line}, \texttt{cell\_type}), bài toán \textbf{Nhận dạng thực thể lồng nhau (Nested NER)} yêu cầu mô hình dự đoán tập hữu hạn các bộ ba $E(x) = \{(a, b, c)\}$, trong đó $0 \le a < b \le T$ biểu thị nửa khoảng $[a, b)$ từ token $a$ đến $b-1$, và $c \in C$ là loại thực thể. Khi thiết kế cấu trúc đầu ra cho mô hình NER, có năm dạng cấu trúc hình học cần phân biệt:
+
+\subhead{Thực thể phẳng (Flat).}
+Mỗi token chỉ thuộc tối đa một thực thể, các đoạn $[a_1, b_1)$ và $[a_2, b_2)$ hoàn toàn rời nhau ($b_1 \le a_2$ hoặc $b_2 \le a_1$). Với dạng này, một chuỗi gán nhãn BIO duy nhất (B: đầu thực thể, I: bên trong, O: ngoài thực thể) là đủ để biểu diễn toàn bộ câu \cite{conll}.
+
+\subhead{Thực thể lồng nhau (Nested).}
+Một thực thể nằm gọn bên trong một thực thể khác với hai cặp biên khác nhau ($a_1 \le a_2 < b_2 \le b_1$). Trong ví dụ câu TRAIN 42 (Hình~\ref{fig:H01}), đoạn \emph{“mouse interleukin-2 receptor alpha gene”} $[0,5)$ bao chứa đoạn \emph{“interleukin-2”} $[1,2)$, khiến token tại vị trí 1 thuộc về cả hai đáp án.
+\begin{figure}[htbp]\centering\includegraphics[width=0.9\linewidth]{H01.png}\caption{Một token, hai thực thể.}\label{fig:H01}\end{figure}
+
+\subhead{Thực thể không liên tục (Discontinuous).}
+Một thực thể gồm nhiều mảnh rời nhau trong câu, ví dụ cụm phối hợp \emph{“left and right arms”} tạo hai thực thể gồm \{left, arms\} và \{right, arms\}. Một đoạn liên tục $[a, b)$ sẽ lấy nhầm cả phần từ ở giữa nên nằm ngoài phạm vi biểu diễn của các bộ dữ liệu dạng span liên tục \cite{w2}.
+
+\subhead{Thực thể chồng lấn một phần (Partial Overlapping).}
+Hai đoạn giao nhau một phần theo thứ tự $a_1 < a_2 < b_1 < b_2$, như \emph{“New York University”} và \emph{“University Press”} trong \emph{“New York University Press”}. Cấu trúc này không tạo thành cây bao chứa đơn nhánh từ trong ra ngoài.
+
+\subhead{Thực thể đa nhãn (Multi-category).}
+Cùng một khoảng $[a, b)$ mang nhiều loại nhãn khác nhau $(a, b, c_1)$ và $(a, b, c_2)$. Khi huấn luyện bằng phân loại đơn nhãn ở mỗi vị trí, các loại trùng biên cần được ghép thành nhãn tổ hợp hoặc tách ra nhiều kênh dự đoán độc lập.
+
+Bảng~\ref{tab:entity_taxonomy} tóm tắt điều kiện hình thức và khả năng biểu diễn của các họ kiến trúc chính đối với năm dạng cấu trúc trên. Với bất kỳ hai thực thể phân biệt $e_1 = (a_1, b_1, c_1)$ và $e_2 = (a_2, b_2, c_2)$ trong cùng câu, cặp $(e_1, e_2)$ thuộc quan hệ bao chứa nghiêm ngặt (\texttt{NESTED}) khi $a_1 \le a_2 < b_2 \le b_1$ và $(a_1, b_1) \neq (a_2, b_2)$, thuộc quan hệ giao cắt (\texttt{CROSS}) khi $a_1 < a_2 < b_1 < b_2$, và trùng biên (\texttt{MULTI-CATEGORY}) khi $(a_1, b_1) = (a_2, b_2)$ với $c_1 \neq c_2$.
+
+\begin{table}[htbp]\centering\small
+\caption{Tổng hợp năm dạng cấu trúc thực thể và phạm vi biểu diễn của các họ mô hình.}\label{tab:entity_taxonomy}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}\toprule Dạng cấu trúc & Điều kiện hình thức & Ví dụ tiêu biểu & Mô hình hỗ trợ\\\midrule
+Flat (Phẳng) & $b_1 \le a_2$ hoặc $b_2 \le a_1$ & \emph{“Lan”}, \emph{“Hà Nội”} & Flat BIO, Layered, Span, W$^2$NER\\
+Nested (Lồng) & $a_1 \le a_2 < b_2 \le b_1$ & \emph{“mouse [interleukin-2] ... gene”} & Layered, Pyramid, Span, W$^2$NER\\
+Discontinuous & Hợp $\ge 2$ khoảng rời & \emph{“left and right arms”} & Seq2Seq/Pointer, W$^2$NER\\
+Overlapping & $a_1 < a_2 < b_1 < b_2$ & \emph{“New York University Press”} & Span, Pyramid, W$^2$NER\\
+Multi-category & $a_1=a_2, b_1=b_2, c_1\neq c_2$ & Cùng cụm mang nhãn DNA \& protein & Nhãn tổ hợp (Pyramid), đa đầu\\\bottomrule
+\end{tabularx}\end{table}
+
+\section{Thách thức và động lực nghiên cứu}
+\subhead{Nghịch lý tổ hợp của sơ đồ BIO mở rộng.}
+Thách thức cốt lõi của Nested NER là vừa tận dụng được ngữ cảnh toàn câu, vừa bảo toàn được không gian đầu ra cho nhiều thực thể chồng lấp trên cùng một vị trí token. Với sơ đồ BIO phẳng truyền thống, tại token \emph{“interleukin-2”} trong câu TRAIN 42 xảy ra xung đột trực tiếp giữa \texttt{B-protein} và \texttt{I-DNA} (Bảng~\ref{tab:bio42}); chọn một nhãn đồng nghĩa với việc đánh mất thực thể còn lại. Một giải pháp ngây thơ là ghép nhãn của $d_{\max}$ tầng thành nhãn tổ hợp phẳng tại mỗi token. Tuy nhiên, nếu tập nhãn có $|C|$ lớp và độ sâu lồng tối đa là $d_{\max}$, số trạng thái nhãn của phép tích Đề-các tăng theo cấp số mũ $K = O\big((2|C|+1)^{d_{\max}}\big)$. Khi đưa qua bộ giải mã chuỗi như CRF, kích thước ma trận chuyển tiếp $K \times K$ bùng nổ theo $O\big((2|C|+1)^{2d_{\max}}\big)$ và phần lớn các nhãn tổ hợp chỉ xuất hiện vài lần trong tập huấn luyện, khiến mô hình bị thưa dữ liệu nghiêm trọng. Mặt khác, nếu liệt kê trực tiếp mọi cặp biên $(a, b)$ trong câu dài $T$, số ứng viên tăng bậc hai theo $T(T+1)/2$ trong khi đại đa số mang nhãn âm (\emph{không phải thực thể}).
+
+\subhead{Động lực đối chứng công bằng.}
+Hai hướng tiếp cận phân tầng tiêu biểu giải quyết vấn đề này theo hai cơ chế rất khác nhau: mô hình \textbf{Layered BiLSTM--CRF} của Ju và cộng sự \cite{ju} giải mã từ trong ra ngoài rồi gộp các thực thể vừa tìm được làm đầu vào cho tầng trên, còn mô hình \textbf{Pyramid} của Wang và cộng sự \cite{wang} xây dựng sẵn cấu trúc kim tự tháp theo độ dài cửa sổ trượt và chia sẻ bộ giải mã giữa các tầng. Tuy nhiên, hai công trình gốc sử dụng cách chia dữ liệu, bộ vector từ và điều kiện đánh giá khác nhau, gây khó khăn khi so sánh trực tiếp. Điều đó tạo động lực để đồ án tái lập và đối chứng hai kiến trúc này trên cùng một giao thức chuẩn hóa.
+
+\section{Mục tiêu, câu hỏi nghiên cứu và đóng góp chính}
+Đồ án hướng tới mục tiêu nghiên cứu, tái lập và phân tích có kiểm soát các kiến trúc mạng nơ-ron cho bài toán Nested NER (sử dụng GENIA làm tập dữ liệu chuẩn để kiểm chứng cấu trúc lồng nhau, không đi sâu vào bài toán ứng dụng sinh học hay y khoa). Trọng tâm bao gồm xây dựng đường ống dữ liệu chuẩn xác không rò rỉ, cài đặt mô hình nền Ju BiLSTM--CRF cùng hai biến thể Pyramid (Basic và Full), đánh giá định lượng hiệu năng, chi phí tính toán và xây dựng công cụ trực quan hóa độ nhạy gradient. Hai câu hỏi nghiên cứu cốt lõi gồm:
+\begin{itemize}
+\item \textbf{RQ1:} Trên cùng bộ benchmark chuẩn hóa và cùng giao thức đánh giá, mô hình Pyramid-Full cải thiện như thế nào so với mô hình phân tầng động Layered BiLSTM--CRF của Ju?
+\item \textbf{RQ2:} Nhánh truyền ngược Inverse Pyramid và độ sâu $L \in \{4, 8, 16, 32\}$ ảnh hưởng ra sao đến độ chính xác nhận dạng cấu trúc lồng nhau và thông lượng suy luận?
+\end{itemize}
+Phạm vi của đề tài giới hạn ở bài toán phân tích cấu trúc span liên tục trên tập benchmark GENIA (tiếng Anh, 5 lớp nhãn) nhằm cô lập và kiểm chứng trực tiếp hành vi của các kiến trúc mạng. Những đóng góp chính của đồ án gồm: (1) xây dựng bộ tách dữ liệu GENIA V1 kiểm soát rò rỉ mức bài báo cùng bộ kiểm thử tính đúng đắn 6 bước trước khi huấn luyện; (2) thực hiện đối chứng thực nghiệm có kiểm soát qua 22 cấu hình (40 lượt chạy), bao gồm cả thí nghiệm mở rộng đầy đủ 3 seed cho Pyramid-Full tại $L \in \{4,8,16,32\}$ chưa có trong công bố gốc; và (3) xây dựng hệ thống demo tương tác tích hợp công cụ Heat Map Gradient 2D (\texttt{Span $\times$ Token}) phục vụ phân tích định tính các thực thể lồng nhau.
+
+\chapter{Các công trình nghiên cứu liên quan}
+
+\section{Tiến trình từ NER phẳng đến Nested NER}
+\subhead{Khảo lược NER phẳng (Flat NER).}
+Trong giai đoạn đầu, bài toán NER dựa vào hệ thống luật, biểu thức chính quy và từ điển chuyên ngành, vốn có độ chính xác cao trên mẫu quen nhưng khó mở rộng sang văn bản mới. Tiếp theo, các mô hình xác suất chuỗi như HMM và đặc biệt là \textbf{CRF} giúp kết hợp nhiều đặc trưng ngữ cảnh thủ công trên toàn câu. Bước ngoặt học sâu đến từ kiến trúc \textbf{BiLSTM--CRF} \cite{lample}, cho phép tự động học biểu diễn ngữ cảnh hai chiều từ vector từ và ký tự rồi giải mã ràng buộc chuyển nhãn qua CRF; sau đó các mô hình ngôn ngữ tiền huấn luyện như \textbf{BERT} \cite{bert} tiếp tục nâng cao chất lượng biểu diễn theo ngữ cảnh. Điểm chung của toàn bộ các phương pháp Flat NER này là mỗi token chỉ nhận tối đa một nhãn BIO duy nhất, do đó không thể biểu diễn trực tiếp các thực thể lồng nhau (Hình~\ref{fig:survey_taxonomy}).
+
+\begin{figure}[htbp]\centering\includegraphics[width=.96\linewidth]{fig_survey_taxonomy.png}\caption{Tiến trình từ NER phẳng đến sáu hướng tiếp cận chính của bài toán Nested NER.}\label{fig:survey_taxonomy}\end{figure}
+
+\section{Tổng quan các hướng tiếp cận Nested NER}
+Để vượt qua giới hạn một nhãn mỗi token của sơ đồ BIO phẳng, các nghiên cứu Nested NER phát triển theo sáu hướng chính sau (mô tả ở mức cơ chế cốt lõi và đánh đổi tính toán):
+
+\subhead{a) Dựa trên siêu đồ thị (Hypergraph-based).}
+Lu và Roth \cite{lu2015} cùng Katiyar và Cardie \cite{katiyar2018} mã hóa mọi thực thể lồng nhau khả dĩ trên một siêu đồ thị có hướng không chu trình (DAG), trong đó các nút biểu diễn trạng thái và các siêu cạnh biểu diễn bước chuyển giữa nhiều thực thể đồng thời. Hướng này gọn hơn việc liệt kê toàn bộ cặp biên nhưng đòi hỏi thiết kế cấu trúc siêu đồ thị chặt chẽ để tránh sinh cấu trúc dư thừa khi giải mã.
+
+\subhead{b) Dựa trên phân tầng (Layered-based).}
+Hướng tiếp cận này mở rộng gán nhãn chuỗi BIO qua nhiều tầng liên tiếp để tránh xung đột nhãn trên cùng một token \cite{ju,wang}. Hai quyết định thiết kế chính của mỗi mô hình là cách hình thành đơn vị biểu diễn ở tầng kế tiếp và điều kiện dừng: Ju và cộng sự giải mã CRF từng tầng từ trong ra ngoài rồi gộp thực thể, còn Pyramid tổ chức các tầng theo độ dài cửa sổ trượt tăng dần từ 1 đến $L$.
+
+\subhead{c) Dựa trên vùng span (Span-based).}
+Thay vì gán nhãn theo chuỗi, phương pháp span tạo các cặp biên ứng viên $(a, b)$ (thường giới hạn độ dài tối đa $M$) rồi đưa biểu diễn ghép từ biên trái, biên phải và phần bên trong qua bộ phân loại \cite{span}. Hướng này xử lý tự nhiên các thực thể giao nhau, nhưng số lượng ứng viên lớn ($MT - M(M-1)/2$) làm tăng chi phí tính toán và dễ mất cân bằng mẫu âm.
+
+\subhead{d) Dựa trên sinh chuỗi (Seq2Seq / Generative).}
+Straková và cộng sự \cite{strakova2019} chuyển cấu trúc lồng nhau thành chuỗi nhãn tuyến tính để giải mã bằng mô hình sinh chuỗi, còn BARTNER \cite{yan2021} dùng kiến trúc Encoder--Decoder kết hợp cơ chế con trỏ (pointer) để sinh trực tiếp các bộ ba $(a, b, c)$. Hướng này linh hoạt cho cả thực thể lồng nhau lẫn không liên tục, nhưng tốc độ suy luận phụ thuộc vào bước giải mã tự hồi quy.
+
+\subhead{e) Dựa trên đọc hiểu máy (MRC / Query-based).}
+Li và cộng sự \cite{li2020mrc} chuyển mỗi loại thực thể thành một câu hỏi truy vấn ngôn ngữ tự nhiên (ví dụ: \emph{“Tìm tên protein trong câu”}) và dự đoán riêng vị trí đầu – cuối cho từng truy vấn. Cách làm này tách biệt hoàn toàn các lớp nhãn để tránh xung đột, đổi lại chi phí suy luận tăng tuyến tính theo số lượng loại thực thể $|C|$.
+
+\subhead{f) Dựa trên quan hệ cặp từ (Word-pair / Grid-based).}
+Các mô hình như W$^2$NER \cite{w2} biểu diễn thực thể dưới dạng ma trận quan hệ kích thước $T \times T$ giữa các cặp token, dùng cạnh \texttt{NNW} nối các từ kế tiếp trong cùng thực thể và cạnh \texttt{THW-$c$} nối từ cuối về từ đầu kèm nhãn $c$. Hướng này bao phủ đồng thời thực thể phẳng, lồng nhau và không liên tục, đổi lại tiêu tốn bộ nhớ bậc hai theo độ dài câu.
+
+\section{Nghiên cứu của Ju và cộng sự (2018)}
+\subhead{Động lực và giả thuyết ngữ nghĩa thành phần.}
+Ju và cộng sự \cite{ju} đề xuất kiến trúc \textbf{Layered BiLSTM--CRF} xuất phát từ nhận xét rằng một thực thể lồng nhau thường có cấu trúc ngữ nghĩa phân cấp từ trong ra ngoài: việc nhận diện chính xác thực thể con bên trong (ví dụ \emph{“interleukin-2”}) sẽ cung cấp đơn vị ngữ nghĩa cô đọng, giúp tầng cao hơn nhận diện chính xác thực thể cha bao quanh nó (ví dụ \emph{“mouse interleukin-2 receptor alpha gene”}). Thay vì liệt kê toàn bộ $T(T+1)/2$ cặp biên ứng viên như hướng Span-based, mô hình chỉ giải mã các chuỗi BIO phẳng qua một số ít tầng nối tiếp, nhờ đó giữ độ phức tạp tương đương chuỗi tuần tự trong khi vẫn biểu diễn được cây lồng nhau nhiều mức.
+
+\subhead{Cơ chế phân tầng động và gộp thực thể.}
+Ở tầng thứ nhất, chuỗi token đầu vào (biểu diễn bằng embedding từ ghép với đặc trưng ký tự) đi qua một lớp BiLSTM để thu được các trạng thái ẩn $h_i$, sau đó bộ giải mã CRF toàn cục tìm chuỗi nhãn BIO tối ưu cho các thực thể không chứa thực thể con nào bên trong (innermost entities). Khi chuyển từ tầng $k$ sang tầng $k+1$, toàn bộ các token thuộc cùng một thực thể dự đoán $G$ được nén thành một vector đại diện duy nhất bằng phép lấy trung bình trạng thái ẩn:
+\[
+u_G = \frac{1}{|G|}\sum_{i \in G} h_i,
+\]
+rồi ghép xen kẽ cùng các token ngoài thực thể để tạo thành chuỗi đầu vào rút gọn cho tầng tiếp theo (kèm bảng ánh xạ tọa độ về chỉ số token gốc của câu). Quá trình xếp tầng này diễn ra động và tự động dừng khi tầng hiện tại không còn sinh thêm thực thể mới nào (hoặc chạm ngưỡng độ sâu tối đa xác định từ dữ liệu huấn luyện).
+
+\subhead{Kết quả công bố gốc và các hạn chế kỹ thuật.}
+Trên thiết lập thực nghiệm gốc, Layered BiLSTM--CRF đạt Micro-F1 74,7\% trên GENIA và 72,2\% trên ACE2005 \cite{ju}, chứng minh tính khả thi của cơ chế giải mã từ trong ra ngoài. Tuy nhiên, kiến trúc này tồn tại ba hạn chế kỹ thuật đáng kể:
+\begin{enumerate}
+\item \textbf{Lan truyền lỗi từ dưới lên (Error Propagation):} Do chuỗi đầu vào của tầng $k+1$ phụ thuộc hoàn toàn vào kết quả giải mã Viterbi rời rạc ở tầng $k$, nếu tầng dưới bỏ sót một thực thể con hoặc gộp sai biên, tầng trên sẽ nhận đơn vị đầu vào sai lệch và gần như không có cơ hội sửa sai.
+\item \textbf{Thiếu luồng ngữ cảnh từ trên xuống:} Tầng dưới phải ra quyết định về thực thể ngắn trước khi có tín hiệu từ cụm danh từ dài bao quanh, làm giảm độ nhạy ở các trường hợp cần ngữ cảnh rộng để phân biệt loại thực thể.
+\item \textbf{Không thể song song hóa giữa các tầng:} Vì chiều dài chuỗi ở tầng sau chỉ xác định được sau khi CRF tầng trước giải mã xong, việc huấn luyện và suy luận buộc phải chạy tuần tự qua từng tầng.
+\end{enumerate}
+
+\section{Nghiên cứu của Wang và cộng sự (2020)}
+\subhead{Động lực và nguyên lý kim tự tháp liên tục.}
+Để khắc phục hoàn toàn sự phụ thuộc vào quyết định giải mã rời rạc của Ju (2018), Wang và cộng sự \cite{wang} đề xuất kiến trúc \textbf{Pyramid}. Thay vì gộp các vùng đã dự đoán, Pyramid xây dựng trước một cấu trúc kim tự tháp cố định gồm $D = \min(T, L)$ tầng cho câu dài $T$, trong đó mỗi vị trí $i$ ở tầng $\ell$ tương ứng trực tiếp với một cửa sổ trượt liên tiếp độ dài $\ell$ trên câu gốc. Nhờ cấu trúc tĩnh và liên tục này, sai số ở bất kỳ tầng nào cũng có thể truyền ngược trực tiếp qua mọi tầng bằng lan truyền ngược chuẩn mà không bị đứt gãy bởi bước chọn rời rạc.
+
+\subhead{Hai biến thể Pyramid-Basic và Pyramid-Full.}
+Bài báo giới thiệu hai biến thể xoay quanh cùng một bộ giải mã BiLSTM chia sẻ trọng số $D_\theta$ giữa các tầng (giúp giảm mạnh số tham số và tránh quá khớp ở các tầng cao ít mẫu):
+\begin{itemize}
+\item \textbf{Pyramid-Basic (luồng đi lên):} Tại tầng $\ell \ge 2$, biểu diễn của cửa sổ dài $\ell$ được tạo từ hai cửa sổ con kề nhau dài $\ell-1$ bằng phép chiếu tuyến tính (tương đương tích chập $k=2, p=0$), rồi đi qua chuẩn hóa tầng, dropout và bộ giải mã $D_\theta$ để phân loại BIO tại từng vị trí. Các thực thể dài hơn trần $L$ được biểu diễn ở tầng đỉnh $d=L-1$ và khôi phục biên khi giải mã.
+\item \textbf{Pyramid-Full (luồng hai chiều với Inverse Pyramid):} Bổ sung thêm nhánh đi xuống từ tầng đỉnh $D$ trở về tầng đáy $1$ bằng lớp tích chập có đệm ($k=2, p=1$) nhằm mở rộng dần chiều dài chuỗi trở lại $T$. Tại mỗi tầng $\ell$, trạng thái đi lên $u_\ell$ và trạng thái đi xuống $v_\ell$ được ghép thành vector $2H$ chiều $[u_\ell; v_\ell]$ trước khi phân loại, giúp tầng thấp nhận được ngữ cảnh bao quát từ các cụm cha ở tầng cao hơn.
+\end{itemize}
+
+\subhead{Kết quả công bố gốc và các khoảng trống cần kiểm chứng.}
+Trên bộ dữ liệu GENIA (không dùng mô hình ngôn ngữ tiền huấn luyện), Wang và cộng sự báo cáo Pyramid-Basic đạt 77,55\% F1 và Pyramid-Full đạt 77,78\% F1; khi tích hợp thêm đặc trưng ngữ cảnh từ BioBERT và Flair, hiệu năng đạt 79,31\% F1 \cite{wang}. Trên tập ACE2005, tác giả khảo sát thêm ảnh hưởng của độ sâu $L \in \{4, 8, 16, 32\}$ và 5 biến thể cắt bỏ thành phần (ablation). Tuy nhiên, đối chiếu với mục tiêu tái lập có kiểm soát, công bố gốc vẫn để lại ba khoảng trống quan trọng: (i) sử dụng cách chia dữ liệu GENIA và nguồn vector từ khác với Ju (2018), khiến việc so sánh trực tiếp giữa hai mô hình chưa đồng nhất; (ii) chưa báo cáo đầy đủ đối chứng theo độ sâu $L \in \{4, 8, 16, 32\}$ cho Pyramid-Full trên riêng tập GENIA; và (iii) chưa kiểm tra rò rỉ dữ liệu ở mức bài báo trên các ranh giới tập chia. Đây chính là cơ sở trực tiếp để đồ án thiết lập giao thức chuẩn GENIA V1 và tiến hành thực nghiệm đối chứng toàn diện.
+
+\section{So sánh và cơ sở lựa chọn phương pháp}
+Bảng~\ref{tab:compare_methods} tóm tắt đặc trưng của sáu hướng tiếp cận chính khi xử lý cùng một câu dài $T$. Đồ án lựa chọn hai mô hình tiêu biểu thuộc hướng \textbf{Layered-based} của Ju \cite{ju} và Wang \cite{wang} làm đối tượng nghiên cứu trọng tâm vì cả hai đều hướng tới đầu ra span liên tục, có mã nguồn tham chiếu rõ ràng để tái lập trên cùng phần cứng và dữ liệu, đồng thời cho phép kiểm chứng trực tiếp giả thuyết về việc truyền thông tin giữa các tầng (một chiều từ dưới lên so với hai chiều).
+
+\begin{table}[htbp]\centering\small
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}\toprule Hướng tiếp cận & Đơn vị và quyết định & Cấu trúc biểu diễn được & Chi phí / Đánh đổi chính\\\midrule
+Hypergraph & Nút và siêu cạnh trên DAG & Thực thể lồng nhau liên tục & Thiết kế đồ thị phức tạp\\
+Layered (Ju 2018) & Chuỗi BIO rồi gộp vùng dự đoán & Thực thể trong và ngoài qua nhiều lần gộp & $\sum_j n_j K^2$ cho CRF; lan truyền lỗi\\
+Layered (Pyramid) & Cửa sổ trượt theo từng độ dài & Đoạn liên tục nhiều độ dài & $\sum_{\ell=1}^{D}(T-\ell+1)$ vị trí mỗi nhánh\\
+Span-based & Phân loại từng cặp biên $(a,b)$ & Vùng giao nhau độc lập & Tối đa $T(T+1)/2$ vùng; lệch mẫu âm\\
+Seq2Seq / Pointer & Sinh chuỗi chỉ số biên \& nhãn & Lồng, phẳng, không liên tục & Suy luận tự hồi quy theo bước\\
+MRC / Query & Dự đoán biên theo từng câu hỏi & Lồng, phẳng (tách theo nhãn) & Chi phí tăng theo số lớp $|C|$\\
+Word-pair (W$^2$NER) & Quan hệ cặp từ trên lưới $T\times T$ & Lồng, phẳng, không liên tục & Bộ nhớ $T^2$ ô và giải đường đi\\\bottomrule
+\end{tabularx}\caption{So sánh các hướng tiếp cận chính cho Nested NER ($D=\min(T,L)$).}\label{tab:compare_methods}\end{table}
+
+\chapter{Dữ liệu và tài nguyên nghiên cứu}
+
+\section{Khảo sát và lựa chọn bộ dữ liệu}
+Trước khi đi vào thực nghiệm, đề tài khảo sát các bộ dữ liệu NER tiếng Việt và tiếng Anh phổ biến nhằm tìm ra một chuẩn dữ liệu vừa có nhãn lồng nhau rõ ràng, vừa cho phép đối chiếu trực tiếp với các nghiên cứu gốc của Ju \cite{ju} và Wang \cite{wang}.
+
+\subsection{Các bộ dữ liệu tiếng Việt}
+Khi xem xét khả năng triển khai trên tiếng Việt, phần lớn các bộ dữ liệu công khai dễ tiếp cận như \texttt{PhoNER\_COVID19}, \texttt{VietBioNER} hay \texttt{WikiANN} chỉ gán nhãn thực thể phẳng, không có thông tin thực thể con bên trong. Trong khi đó, các bộ dữ liệu tiếng Việt có cấu trúc lồng nhau như \texttt{VLSP 2018} hay các bộ y khoa chuyên sâu đòi hỏi thỏa thuận cấp phép từ ban tổ chức hoặc chưa có sẵn mốc đối chứng chung giữa hai mô hình nghiên cứu. Bảng~\ref{tab:vn_corpora} tổng hợp các bộ dữ liệu tiếng Việt đã khảo sát.
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.21\linewidth}>{\raggedright\arraybackslash}p{.40\linewidth}>{\raggedright\arraybackslash}p{.32\linewidth}@{}}\caption{Tổng hợp các bộ dữ liệu NER tiếng Việt đã khảo sát.}\label{tab:vn_corpora}\\\toprule Bộ dữ liệu & Miền dữ liệu và quy mô & Đặc điểm nhãn và khả năng sử dụng\\\midrule\endfirsthead\toprule Bộ dữ liệu & Miền dữ liệu và quy mô & Đặc điểm nhãn và khả năng sử dụng\\\midrule\endhead
+VLSP 2016 & Tin tức, 16.858 câu TRAIN (PER, LOC, ORG, MISC). & Cần đăng ký qua ban tổ chức; chủ yếu đánh giá ở mức phẳng.\\
+VLSP 2018 & Tin tức nhiều miền; PER, LOC, ORG. & Có thực thể lồng nhau nhưng cần thủ tục thỏa thuận sử dụng dữ liệu từ VLSP.\\
+VLSP 2021 & Văn bản nhiều miền; 14 nhóm chính và 24 nhóm con. & Phân cấp chủ yếu theo hệ thống loại nhãn; cần đăng ký qua ban tổ chức.\\
+PhoNER\_\allowbreak COVID19 & Tin dịch tễ COVID-19, 10.027 câu, 10 loại thực thể. & Công khai, chất lượng tốt nhưng gán nhãn phẳng nên không đánh giá được nested.\\
+VietBioNER & Văn bản về bệnh lao, 1.706 câu, 5 nhóm nhãn. & Công khai nhưng gán nhãn phẳng và quy mô nhỏ.\\
+ViMedNER & Văn bản từ bốn trang y tế; bệnh, triệu chứng, điều trị. & Miền y khoa phẳng, chưa cung cấp bộ chuẩn lồng nhau.\\
+Vietnamese COVID-19 Nested & Hồ sơ dịch tễ và tin tức; 10.271 câu, 11 loại nhãn. & Có 4 mức lồng nhưng thiếu bộ split và benchmark đối chứng cho Ju/Wang.\\
+VietMed-NER & Hội thoại y tế và bản gỡ băng (transcript), 18 loại nhãn. & Gắn với bài toán nhận dạng tiếng nói (ASR), khác chuẩn text NER.\\
+PAP\_NER & Văn bản hành chính tiếng Việt, 162.801 câu, 5 loại. & Bài toán hành chính phẳng, không có nhãn lồng.\\
+En-ViMedNER & Corpus song ngữ y sinh, 44.892 cặp câu, 21 loại UMLS. & Nhãn sinh tự động (silver), chưa phù hợp làm chuẩn đánh giá chính thức.\\
+WikiANN (vi) & Wikipedia đa ngữ; 3 lớp PER, LOC, ORG. & Nhãn BIO phẳng, sinh bán tự động từ liên kết Wikipedia.\\\bottomrule
+\end{longtable}
+
+\subsection{Các bộ dữ liệu tiếng Anh và lý do chọn GENIA làm benchmark}
+Với tiếng Anh (Bảng~\ref{tab:en_corpora}), \texttt{CoNLL-2003} là chuẩn thực thể phẳng; \texttt{ACE2004}, \texttt{ACE2005} và \texttt{NNE} có thực thể lồng nhau nhưng phân phối qua hệ thống LDC hoặc đòi hỏi văn bản Penn Treebank đi kèm. Trong khi đó, \textbf{GENIA} đóng vai trò là bộ benchmark phù hợp nhất để kiểm chứng bài toán Nested NER nhờ đáp ứng đủ ba tiêu chí kỹ thuật: (1) sở hữu mật độ thực thể lồng nhau phong phú và rõ ràng ở mức token; (2) phát hành công khai dưới dạng XML chuẩn xác giúp tái lập toàn bộ đường ống tiền xử lý; và (3) là tập dữ liệu chuẩn chung được cả Ju (2018) lẫn Wang (2020) sử dụng để báo cáo kết quả, cho phép đối chứng trực tiếp hai kiến trúc mà không bị nhiễu bởi khác biệt nguồn dữ liệu. Việc lựa chọn GENIA vì vậy xuất phát thuần túy từ nhu cầu có một chuẩn đánh giá Nested NER đáng tin cậy trong Khoa học máy tính, còn các tài nguyên embedding chuyên biệt (như BioWordVec hay BioBERT) được dùng nhằm phù hợp với phân bố từ vựng của chính tập benchmark này.
+
+\begin{table}[htbp]\small\centering\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}\toprule Bộ dữ liệu & Miền và dạng nhãn & Đặc điểm lựa chọn\\\midrule
+CoNLL-2003 & Tin tức tiếng Anh; PER, ORG, LOC, MISC phẳng. & Bộ chuẩn cho NER phẳng, không có thực thể lồng.\\
+GENIA & Abstract MEDLINE; 5 loại thực thể y sinh lồng nhau. & Công khai XML 3.02p3; được cả Ju (2018) và Wang (2020) đánh giá.\\
+ACE2004 / 2005 & Tin tức, hội thoại đa thể loại; có thực thể lồng nhau. & Phân phối qua LDC theo điều khoản cấp phép riêng.\\
+NNE & Tin tài chính WSJ, 279.795 mention, tới 6 mức lồng. & Cần bản văn bản gốc WSJ/Penn Treebank đi kèm.\\\bottomrule\end{tabularx}\caption{Tổng hợp các bộ dữ liệu tiếng Anh đã khảo sát.}\label{tab:en_corpora}\end{table}
+
+\section{Bộ dữ liệu GENIA và quy trình tiền xử lý}
+\subsection{Nguồn gốc và hệ thống nhãn}
+Bộ dữ liệu GENIA phiên bản XML 3.02p3 gồm 2.000 khối bài báo (thuộc 1.999 mã MEDLINE phân biệt). Theo quy ước chuẩn hóa của Pyramid, các nhãn chi tiết trong ontology được ánh xạ về 5 nhóm thực thể chính: \texttt{DNA}, \texttt{RNA}, \texttt{protein}, \texttt{cell\_line} (dòng tế bào) và \texttt{cell\_type} (loại tế bào); các thẻ ngoài 5 nhóm này được bỏ qua nhưng vẫn giữ nguyên cấu trúc thẻ con hợp lệ nằm bên trong. Đoạn XML rút gọn dưới đây minh họa cách lồng nhau ở câu TRAIN 42:
+\begin{quote}\small\ttfamily
+<cons sem="G\#DNA\_domain\_or\_region"><w>Mouse</w>\\
+\quad <cons sem="G\#protein\_molecule"><w>interleukin-2</w></cons>\\
+\quad <w>receptor</w> <w>alpha</w> <w>gene</w></cons>
+\end{quote}
+Sau khi phân tích cú pháp, đoạn này sinh ra hai thực thể có biên phải mở: \texttt{protein [1,2)} và \texttt{DNA [0,5)}.
+
+\subsection{Chuẩn hóa token và nhãn}
+Toàn bộ token được trích trực tiếp từ thẻ \texttt{<w>} trong XML, chuyển về chữ thường (lowercase) và giữ nguyên chỉ số câu nguồn để truy vết. Các khoảng trắng nằm bên trong một token đơn lẻ được thay bằng khoảng trắng không ngắt (U+00A0) để tránh bị tách nhầm khi ghép câu. Toàn bộ tập dữ liệu thu được 57.096 lượt gán nhãn gốc, tương ứng với 57.063 thực thể duy nhất sau khi khử trùng các bộ ba trùng cả biên lẫn loại trong cùng một câu (vẫn giữ nguyên các thực thể trùng biên nhưng khác loại).
+
+\subsection{Phân chia tập dữ liệu và kiểm soát rò rỉ}
+Từ cách chia tham chiếu ban đầu (15.022 / 1.669 / 1.855 câu), kiểm tra cho thấy có hai bài báo bị cắt ngang qua ranh giới tập (MEDLINE 93136418 và 91291757) và một số bài báo khác mã ID nhưng trùng lặp nội dung nghiên cứu. Để phát hiện triệt để hiện tượng rò rỉ giữa TRAIN, VALID và TEST, đề tài kết hợp ba bộ lọc tuần tự trên chuỗi token đã chuẩn hóa của từng bài báo:
+\begin{enumerate}
+\item \textbf{Bộ lọc 1 — Khớp chính xác toàn câu (Exact Sentence Match):} Chuẩn hóa chuỗi token thành khóa băm (canonical string) và kiểm tra xem hai tập chia khác nhau có chứa cùng một câu nguyên vẹn hay không.
+\item \textbf{Bộ lọc 2 — Độ tương đồng Jaccard trên tập 4-gram:} Với mỗi câu có độ dài từ 4 token trở lên, trích tập các cụm 4 từ liên tiếp $A = \{g_1, g_2, \ldots\}$ và $B = \{g'_1, g'_2, \ldots\}$, tính hệ số $J(A, B) = |A \cap B| / |A \cup B|$ và gắn cờ các cặp bài báo có câu đạt ngưỡng $J \ge 0{,}5$.
+\item \textbf{Bộ lọc 3 — Đoạn trùng liên tiếp tối thiểu 12 token:} Tìm các đoạn con chung liên tiếp dài $\ge 12$ token giữa các cặp bài báo khác tập bằng đối sánh cửa sổ 12-gram nhằm phát hiện các đoạn văn sao chép hoặc tóm tắt lặp lại ngay cả khi câu được sửa đổi ở phần đầu hoặc cuối.
+\end{enumerate}
+Trong số 20 cặp bài báo bị gắn cờ, 4 cặp được xác nhận trùng nghiên cứu và gom về cùng một tập theo quy tắc R1--R3 (Bảng dưới), 16 cặp còn lại chỉ trùng cụm từ ngữ cảnh thông thường nên giữ nguyên.
+
+\begin{center}\small\begin{tabular}{@{}llllrr@{}}\toprule Quy tắc & MEDLINE & Từ & Đến & Câu & Nhãn\\\midrule
+R1 & 93136418 & TRAIN & VALID & 4 & 13\\
+R1 & 91291757 & VALID & TEST & 3 & 9\\
+R2 & 97334204 & TRAIN & TEST & 11 & 42\\
+R3 & 92193465 & VALID & TRAIN & 8 & 7\\
+R3 & 93246027 & VALID & TRAIN & 7 & 7\\
+R3 & 93129206 & VALID & TRAIN & 6 & 9\\
+\bottomrule\end{tabular}\end{center}
+
+Ví dụ, cặp MEDLINE 93246027 và 94249033 dùng chung nhiều đoạn văn giống hệt nhau về thời điểm đáp ứng và phép so sánh hormone nên được gom về TRAIN; ngược lại, cặp 92185243 và 94358411 tuy có câu mở đầu tương tự nhưng khảo sát hai hệ tế bào khác nhau nên được giữ nguyên vị trí cũ. Cần lưu ý rằng việc rà soát rò rỉ có sử dụng bước kiểm tra chéo nội dung trước khi khóa tập dữ liệu V1; do đó, tập TEST được cách ly hoàn toàn trong suốt quá trình huấn luyện và chỉ mở ở bước đánh giá cuối cùng.
+
+\subsection{Xây dựng từ điển và thống kê dữ liệu chuẩn hóa}
+Bộ từ điển từ, ký tự và nhãn được khớp hoàn toàn trên tập TRAIN (17.383 từ và 5 ký hiệu đặc biệt) rồi khóa cố định trước khi đọc VALID và TEST; các từ mới xuất hiện trên VALID (tỷ lệ OOV là 3,30\%) được ánh xạ về mã \texttt{UNK}. Toàn bộ quy trình tiền xử lý tạo ra bộ dữ liệu GENIA V1 sạch và đồng nhất (Hình~\ref{fig:H02} và Bảng~\ref{tab:genia_v1}).
+\begin{figure}[htbp]\centering\includegraphics[width=0.9\linewidth]{H02.png}\caption{Đường đi từ XML đến split V1. }\label{fig:H02}\end{figure}
+\begin{table}[htbp]\centering\small
+\begin{tabular}{@{}lrrr@{}}\toprule Split & Câu & Lượt nhãn & Gold duy nhất\\\midrule TRAIN & 15.028 & 46.995 & 46.974\\
+VALID & 1.649 & 4.450 & 4.442\\
+TEST & 1.869 & 5.651 & 5.647\\
+Tổng & 18.546 & 57.096 & 57.063\\\bottomrule\end{tabular}
+\caption{Thống kê số câu và số nhãn trên ba tập của GENIA V1.}\label{tab:genia_v1}\end{table}
+
+\section{Thống kê đặc trưng và tài nguyên biểu diễn ngôn ngữ}
+\subsection{Phân bố loại, độ dài và hàm ý chọn độ sâu $L$}
+Số liệu chi tiết cho từng tập được trình bày ở Phụ lục~C. Dữ liệu có sự mất cân bằng rõ rệt giữa các lớp: tập TRAIN có 29.082 thực thể \texttt{protein} nhưng chỉ có 733 thực thể \texttt{RNA}. Về cấu trúc lồng nhau (bao chứa nghiêm ngặt), TRAIN có 4.431 thực thể con trong 3.213 câu, VALID có 427 thực thể con trong 327 câu và TEST có 636 thực thể con trong 450 câu.
+
+Đáng chú ý hơn từ góc độ thiết kế mạng kim tự tháp là phân bố độ dài thực thể (tính bằng số token GENIA): trong tập TRAIN (46.974 thực thể duy nhất), có 21.838 thực thể dài 1 token, 13.118 dài 2 token, 6.348 dài 3 token và 3.019 dài 4 token — tức là các thực thể có độ dài $\le 4$ chiếm tới khoảng 94,4\% toàn bộ đáp án (44.323 / 46.974), giải thích vì sao cấu hình 4 tầng (O1 / Full-L4) vẫn đạt trên 76\% F1 với tốc độ xử lý vượt trội. Tuy nhiên, vẫn còn 2.359 thực thể dài 5--8 token và 286 thực thể dài 9--16 token (cùng chỉ 6 thực thể $>16$ token trên TRAIN, 1 trên VALID và 0 trên TEST). Do đó, đặt độ sâu $L=16$ vừa vặn bao phủ hầu như toàn bộ phạm vi độ dài tự nhiên của GENIA mà không tạo ra quá nhiều tầng dư thừa như $L=32$.
+
+\subsection{Vector từ tĩnh BioWordVec}
+Thay cho bộ vector PubMed của Chiu và cộng sự \cite{chiu}, đồ án sử dụng bộ vector y sinh \textbf{BioWordVec 200 chiều} (huấn luyện trên PubMed và MeSH) \cite{biowv} làm đầu vào chung cho cả Ju và Pyramid. Bảng embedding được đóng băng trong suốt quá trình huấn luyện (14.826 / 17.383 từ trong tập TRAIN có vector tương ứng trong BioWordVec).
+
+\subsection{Biểu diễn ngữ cảnh tiền huấn luyện (BioBERT, ALBERT, Flair)}
+Để đánh giá khả năng kết hợp các mô hình ngôn ngữ hiện đại (các biến thể H1--H6), đề tài trích xuất sẵn đặc trưng theo từng câu ở định dạng \texttt{float16} và gộp các subword về đúng biên token GENIA ban đầu:
+\begin{itemize}
+\item \textbf{BioBERT} (\texttt{large-cased}, 1.024 chiều): mô hình Transformer tiền huấn luyện chuyên sâu trên văn liệu y sinh PubMed/PMC \cite{biobert}.
+\item \textbf{ALBERT} (\texttt{xxlarge-v2}, 4.096 chiều): biến thể BERT tối ưu tham số bằng phân rã embedding và chia sẻ trọng số giữa các tầng \cite{albert}.
+\item \textbf{Flair} (\texttt{PubMed}, 2.300 chiều): biểu diễn chuỗi ký tự ngữ cảnh hai chiều huấn luyện trên văn liệu y sinh \cite{flair}.
+\end{itemize}
+
+\chapter{Phương pháp và kiến trúc mô hình}
+
+\section{Cơ sở lý thuyết}
+\label{sec:theory}
+Trước khi đi vào chi tiết từng mô hình, mục này trình bày các khối kiến thức nền tảng mà cả Ju (B0) và Pyramid đều sử dụng. Thay vì liệt kê công thức rời rạc, ta sẽ đi theo đúng đường đi của dữ liệu trong mạng: một câu văn bản được biến đổi thành chuỗi vector như thế nào, mạng nơ-ron đọc ngữ cảnh trái--phải ra sao, bộ giải mã ghép chuỗi nhãn thế nào, các lớp tích chập tạo tầng kim tự tháp bằng cách nào, và cuối cùng mô hình học và tự giải thích dự đoán qua gradient ra sao.
+
+Để người đọc dễ hình dung xuyên suốt, ta lấy câu \texttt{TRAIN 42} gồm 7 token làm ví dụ cố định (Bảng~\ref{tab:bio42}): bên trong cụm \texttt{DNA} dài 5 từ \emph{“mouse interleukin-2 receptor alpha gene”} có chứa thực thể \texttt{protein} ngắn hơn là \emph{“interleukin-2”}.
+
+\begin{table}[htbp]\centering\small
+\caption{Hai lớp chú thích độc lập trên cùng câu TRAIN 42.}\label{tab:bio42}
+\begin{tabular}{@{}lrrrrrrr@{}}\toprule
+Chỉ số & 0 & 1 & 2 & 3 & 4 & 5 & 6\\
+Token & mouse & interleukin-2 & receptor & alpha & gene & expression & .\\\midrule
+protein & O & B & O & O & O & O & O\\
+DNA & B & I & I & I & I & O & O\\\bottomrule
+\end{tabular}\end{table}
+
+\subsection{Biểu diễn đầu vào: Từ tĩnh, Ký tự và Ngữ cảnh}
+Máy tính không đọc trực tiếp mặt chữ mà cần chuyển mỗi từ $w_t$ ở vị trí $t$ thành một vector số thực. Trong đồ án, vector đầu vào của mỗi token được tạo bằng cách nối tiếp tối đa ba phần với nhau:
+\[
+x_t = \big[\,E_{\mathrm{word}}[w_t];\; q_t;\; e_t^{\mathrm{LM}}\,\big],
+\]
+trong đó $E_{\mathrm{word}}[w_t]$ là vector tra từ bảng từ tĩnh, $q_t$ là vector học từ chuỗi ký tự cấu tạo nên từ đó, còn $e_t^{\mathrm{LM}}$ là vector ngữ cảnh lấy từ các mô hình ngôn ngữ lớn tiền huấn luyện (chỉ dùng ở nhóm thí nghiệm H1--H6). Lý do phải kết hợp cả ba nguồn đến từ điểm yếu tự nhiên của từng cách biểu diễn đơn lẻ.
+
+\subhead{1) Vector từ tĩnh (Word Embedding) và giới hạn khi gặp từ mới.}
+Cách đơn giản nhất là chuẩn bị sẵn một cuốn từ điển chứa các từ xuất hiện trong tập huấn luyện (17.383 từ trên TRAIN), mỗi từ ứng với một vector cố định nhiều chiều sao cho các từ hay đứng trong ngữ cảnh giống nhau nằm gần nhau. Đồ án dùng bộ \textbf{BioWordVec} ($200$ chiều) \cite{biowv} vì bộ vector này được huấn luyện sẵn trên kho văn liệu cùng miền từ vựng với GENIA. Điểm hay của BioWordVec (kế thừa từ kỹ thuật fastText) là trong quá trình tạo vector từ điển, mỗi từ $w$ được băm thành các đoạn ký tự ngắn dài 3 đến 6 chữ cái ($\mathcal{G}_w$) rồi lấy trung bình vector các mảnh đó:
+\[
+E_{\mathrm{word}}[w] = \frac{1}{|\mathcal{G}_w|}\sum_{g \in \mathcal{G}_w} z_g.
+\]
+Tuy nhiên, khi đưa vào mô hình NER, ta giữ nguyên bảng từ điển lấy từ TRAIN và \emph{đóng băng} không cập nhật bảng vector này. Hệ quả là khi gặp một từ mới chưa từng thấy trong TRAIN (tỷ lệ từ ngoài từ điển trên VALID là 3,30\%), mô hình buộc phải thay bằng cùng một mã \texttt{UNK} chung. Nếu chỉ dựa vào bảng từ tĩnh, mọi từ lạ đều trông giống hệt nhau.
+
+\subhead{2) Kênh ký tự (Char-BiLSTM): nhận diện hình dáng của từ.}
+Để khắc phục điểm mù đối với từ lạ, ta đọc thẳng từng chữ cái tạo nên token $w_t = (c_1, c_2, \ldots, c_m)$. Ví dụ, dù từ \emph{“interleukin-2”} có thể lạ hoặc hiếm, chỉ cần nhìn cấu tạo ký tự gồm tiền tố quen thuộc, dấu gạch nối và con số ở cuối, con người cũng đoán được đây nhiều khả năng là tên thực thể. Mạng thực hiện điều tương tự bằng cách cho chuỗi ký tự đi qua một lớp BiLSTM nhỏ chạy từ trái sang phải (thu trạng thái cuối $\overrightarrow{h}^{\mathrm{char}}_m$) và từ phải sang trái (thu trạng thái đầu $\overleftarrow{h}^{\mathrm{char}}_1$), rồi nối hai đầu lại thành $q_t = [\overrightarrow{h}^{\mathrm{char}}_m; \overleftarrow{h}^{\mathrm{char}}_1]$ (dài $60$ chiều ở Pyramid và $50$ chiều ở Ju B0). Đây cũng là lý do khi ta thử cắt bỏ kênh ký tự ở thí nghiệm A1, kết quả bị tụt mạnh nhất trong tất cả các phép thử.
+
+\subhead{3) Vector ngữ cảnh từ mô hình ngôn ngữ tiền huấn luyện.}
+Vector tĩnh chỉ gán một vector duy nhất cho mỗi từ, bất kể nó đứng trong câu nào. Ngược lại, các mô hình ngôn ngữ hiện đại đọc \emph{cả câu} rồi mới sinh vector cho từng từ, nên cùng một từ nằm ở hai ngữ cảnh khác nhau sẽ có vector biểu diễn khác nhau. Đồ án khảo sát ba nguồn thông dụng (Bảng~\ref{tab:input_regimes}):
+\begin{itemize}
+\item \textbf{BioBERT và ALBERT:} Đều xây dựng trên kiến trúc \textbf{Transformer} \cite{attn,bert}. Ý tưởng cốt lõi của Transformer là cơ chế \emph{Self-Attention} (tự chú ý): tại một tầng tính toán, mỗi từ tự động so khớp với \emph{tất cả} các từ còn lại trong câu để quyết định xem cần lấy bao nhiêu thông tin từ mỗi từ xung quanh:
+\[
+\mathrm{Attention}(Q, K, V) = \mathrm{softmax}\!\left(\frac{QK^\top}{\sqrt{d_k}}\right)V.
+\]
+Sau bước chú ý đa đầu ($\mathrm{MHA}$) là một lớp mạng truyền thẳng hai tầng theo từng vị trí ($\mathrm{FFN}$), đi kèm đường nối tắt ($\mathrm{Residual}$) và chuẩn hóa tầng ($\mathrm{LayerNorm}$). BioBERT \cite{biobert} được huấn luyện lại theo bài toán điền từ khuyết trên kho văn liệu khoa học sự sống, nên hiểu từ vựng GENIA rất tốt. Trong khi đó, ALBERT \cite{albert} giảm gọn kích thước mô hình bằng cách tách ma trận từ điển lớn thành hai ma trận nhỏ hơn và dùng chung trọng số giữa các tầng Transformer.
+
+Một chi tiết kỹ thuật quan trọng là bộ tách từ của BioBERT/ALBERT thường cắt một từ GENIA dài thành nhiều mảnh nhỏ (subword), ví dụ \emph{“interleukin-2”} bị tách thành nhiều mảnh rời. Để khớp lại với nhãn gắn ở mức token GENIA, hệ thống gom các mảnh thuộc cùng một token (tập chỉ số $\mathcal{I}_t$) rồi lấy trung bình vector ở tầng cuối: $e_t^{\mathrm{LM}} = \frac{1}{|\mathcal{I}_t|}\sum_{s \in \mathcal{I}_t} h^{\mathrm{LM}}_s$.
+\item \textbf{Flair (PubMed):} Khác với BERT, Flair \cite{flair} đọc cả câu ở mức \emph{từng ký tự} bằng mạng BiLSTM hai chiều. Với mỗi token từ vị trí ký tự đầu $s_t$ đến ký tự cuối $e_t$, Flair lấy trực tiếp trạng thái ẩn tại hai ranh giới đó ghép lại ($2.300$ chiều) nên không cần cắt mảnh subword. Chính sự khác biệt về đơn vị đọc (ký tự toàn câu vs. mảnh từ) giúp BioBERT và Flair bổ trợ cho nhau rất tốt khi ghép chung ở H3 và H6.
+\end{itemize}
+
+\begin{table}[htbp]\centering\small
+\caption{Tóm tắt bốn nguồn đặc trưng đầu vào ở mức token được sử dụng trong đồ án.}\label{tab:input_regimes}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}Xrrr@{}}\toprule Nguồn đặc trưng & Cách biểu diễn & Số chiều & Ngữ cảnh câu & Khi huấn luyện NER\\\midrule
+BioWordVec & Trung bình $n$-gram ký tự & 200 & Không (tĩnh) & Đóng băng\\
+Char-BiLSTM & BiLSTM trên ký tự trong từ & 60 / 50 & Nội tại 1 từ & Học cùng mạng\\
+BioBERT / ALBERT & Transformer Encoder + MLM & 1.024 / 4.096 & Có (theo subword) & Trích xuất sẵn\\
+Flair PubMed & BiLSTM ngôn ngữ ký tự & 2.300 & Có (theo ký tự) & Trích xuất sẵn\\\bottomrule
+\end{tabularx}\end{table}
+
+\subsection{Mạng hồi quy RNN, Ô nhớ LSTM và Mạng hai chiều BiLSTM}
+\subhead{Vì sao mạng RNN đơn giản hay quên ngữ cảnh xa?}
+Để đọc hiểu một cụm dài như \emph{“mouse interleukin-2 receptor alpha gene”}, khi đọc đến chữ \emph{“gene”} ở vị trí 4, mô hình vẫn phải nhớ được chữ \emph{“mouse”} ở vị trí 0 mở đầu cụm này. Mạng hồi quy cơ bản (RNN) làm điều đó bằng cách truyền một vector trí nhớ $h_{t-1}$ từ bước trước sang bước hiện tại: $h_t = \tanh(W_{hh}h_{t-1} + W_{xh}x_t + b_h)$.
+
+Tuy nhiên, khi huấn luyện bằng cách truyền sai số ngược từ cuối câu về đầu câu, đạo hàm ở bước $k$ phải đi qua một chuỗi phép nhân lặp lại qua tất cả các bước ở giữa:
+\[
+\frac{\partial \mathcal{L}_t}{\partial h_k} = \frac{\partial \mathcal{L}_t}{\partial h_t} \prod_{j=k+1}^{t} \mathrm{diag}\!\big(1 - h_j^2\big)\,W_{hh}^\top.
+\]
+Do giá trị của $(1 - h_j^2)$ luôn nằm giữa 0 và 1, nếu trọng số trong $W_{hh}$ hơi nhỏ hơn 1 thì tích trên sẽ teo dần về 0 chỉ sau vài từ (hiện tượng \emph{triệt tiêu gradient} — mạng không học được liên hệ xa). Ngược lại, nếu $W_{hh}$ hơi lớn hơn 1 thì tích lại phình to mất kiểm soát (\emph{bùng nổ gradient}). Để chặn tình trạng bùng nổ số học này, cả Ju B0 và Pyramid đều cắt ngưỡng độ dài vector gradient toàn cục về tối đa $\tau = 5$:
+\[
+g \leftarrow g \cdot \min\!\left(1,\, \frac{\tau}{\|g\|_2}\right),\qquad \tau = 5.
+\]
+
+\subhead{Ô nhớ LSTM giữ thông tin quan trọng bằng cách nào?}
+Mạng \textbf{LSTM} \cite{lstm} giải quyết chứng hay quên của RNN bằng một mẹo thiết kế rất trực quan: tách riêng một đường truyền trí nhớ dài hạn gọi là \emph{trạng thái ô nhớ} $c_t$ đi song song với trạng thái ngắn hạn $h_t$ (Hình~\ref{fig:H07}). Tại mỗi từ mới đọc vào, với $v_t = [x_t; h_{t-1}]$, LSTM dùng ba cánh cổng mang giá trị từ 0 đến 1 (nhờ hàm $\sigma$) để quyết định đóng hay mở luồng thông tin:
+\begin{itemize}
+\item \textbf{Cổng quên ($f_t$):} Quyết định giữ lại bao nhiêu phần ký ức cũ $c_{t-1}$. Ví dụ, khi vừa qua dấu chấm kết thúc câu trước, $f_t$ tiến về 0 để xóa bộ nhớ cũ; khi đang đọc dở cụm \emph{“mouse interleukin-2 ...”}, $f_t$ giữ gần bằng 1 để không quên từ mở đầu.
+\item \textbf{Cổng ghi ($i_t$) và giá trị mới ($g_t$):} Chọn lọc xem thông tin nào từ từ mới đáng được ghi thêm vào ô nhớ.
+\item \textbf{Cổng xuất ($o_t$):} Chọn phần thông tin cần thiết từ ô nhớ để xuất ra thành trạng thái $h_t$ cho bước hiện tại và các tầng phía trên.
+\end{itemize}
+Các cổng được tính theo:
+\[
+\begin{aligned}
+f_t&=\sigma(W_fv_t+b_f), & i_t&=\sigma(W_iv_t+b_i), & o_t&=\sigma(W_ov_t+b_o), & g_t&=\tanh(W_gv_t+b_g),
+\end{aligned}
+\]
+và cập nhật ô nhớ theo phép cộng tuyến tính thay vì nhân lặp ma trận:
+\[
+c_t = f_t \odot c_{t-1} + i_t \odot g_t,\qquad h_t = o_t \odot \tanh(c_t).
+\]
+Nhờ phép cộng trên $c_t$, gradient có thể chảy thẳng từ cuối cụm về đầu cụm qua nhiều bước mà không bị triệt tiêu nhanh như RNN.
+
+\subhead{Đọc câu theo hai chiều (BiLSTM) và kích thước tham số.}
+Khi gán nhãn cho chữ \emph{“mouse”} ở vị trí 0, chỉ nhìn bên trái là chưa đủ vì chưa biết phía sau có chữ \emph{“gene”} hay không; ngược lại ở chữ \emph{“gene”} lại cần biết phía trước có chữ \emph{“mouse”}. Mạng \textbf{BiLSTM} chạy hai chuỗi LSTM độc lập: một chuỗi đọc từ trái sang phải cho vector $\overrightarrow{h}_t$ và một chuỗi đọc từ phải sang trái cho vector $\overleftarrow{h}_t$, sau đó ghép đôi lại tại mỗi vị trí: $h_t = [\overrightarrow{h}_t; \overleftarrow{h}_t]$ (Hình~\ref{fig:H08}).
+
+Về lượng tham số, một chiều LSTM có kích thước đầu vào $d_{\mathrm{in}}$ và kích thước ẩn $d_h$ cần bốn ma trận tương ứng bốn biểu thức $(f_t, i_t, o_t, g_t)$, tổng cộng $4d_h(d_{\mathrm{in}} + d_h + 1)$ tham số (đã gồm hệ số tự do). Vì BiLSTM chạy hai chiều nên cần $8d_h(d_{\mathrm{in}} + d_h + 1)$ tham số và tốn thời gian tỷ lệ thuận $O\big(T\cdot d_h(d_{\mathrm{in}}+d_h)\big)$ theo độ dài câu $T$. Trong đồ án, mô hình Ju (B0) dùng $d_h=125$ nên đầu ra BiLSTM là $250$ chiều; còn Pyramid chọn $d_h=100$ cho cả tầng câu lẫn bộ giải mã $D_\theta$ để kích thước vector đầu ra luôn giữ đúng bằng $H = 200$ từ tầng đáy lên đến tầng đỉnh, giúp dùng chung được một bộ giải mã $D_\theta$ cho mọi tầng.
+
+\begin{figure}[htbp]\centering\includegraphics[width=0.9\linewidth]{H07.png}\caption{Từ RNN trải theo thời gian đến ô nhớ LSTM.}\label{fig:H07}\end{figure}
+\begin{figure}[htbp]\centering\includegraphics[width=0.9\linewidth]{H08.png}\caption{Căn vị trí trong BiLSTM. }\label{fig:H08}\end{figure}
+
+\subsection{Trường ngẫu nhiên có điều kiện (CRF) cho gán nhãn chuỗi}
+\subhead{Tại sao chọn nhãn độc lập từng từ có thể gây sai cú pháp?}
+Sau khi qua BiLSTM, lớp tuyến tính cuối tạo ra một bảng điểm $u_t(k)$ cho biết mức độ hợp lý khi gán nhãn $k$ cho từ thứ $t$ (gọi là điểm \emph{emission}). Nếu chỉ nhìn vào bảng điểm từng từ rồi chọn nhãn cao nhất (Softmax độc lập), mô hình có thể đưa ra một chuỗi nhãn vô lý: ví dụ từ trước là \texttt{O} (ngoài thực thể), từ sau lại nhảy thẳng sang \texttt{I-DNA} (phần giữa của DNA) mà không có nhãn mở đầu \texttt{B-DNA}, hoặc đang là \texttt{B-protein} lại nối tiếp bằng \texttt{I-DNA}.
+
+\subhead{Cách CRF chấm điểm cả chuỗi và ràng buộc chuyển nhãn.}
+Thay vì xét từng từ tách rời, \textbf{CRF tuyến tính} đánh giá điểm số của \emph{cả chuỗi nhãn} $y = (y_1, \ldots, y_n)$ bằng cách cộng hai thành phần: điểm của từng từ cộng với điểm chuyển tiếp giữa hai nhãn đứng cạnh nhau lưu trong ma trận $A$:
+\[
+S(x, y) = \sum_{t=1}^{n} u_t(y_t) + \sum_{t=2}^{n} A_{y_{t-1}, y_t} + A_{\mathrm{START}, y_1} + A_{y_n, \mathrm{STOP}}.
+\]
+Ma trận $A$ tự động học được quy luật chuyển nhãn hợp lệ của sơ đồ BIO (Bảng~\ref{tab:bio_constraints}): các cặp nối đúng loại (như \texttt{B-DNA} $\to$ \texttt{I-DNA}) có điểm $A$ cao, còn các bước nhảy sai cú pháp (như \texttt{B-protein} $\to$ \texttt{I-DNA}) bị phạt rất nặng. Lấy lại câu \texttt{TRAIN 42} ở tầng xét \texttt{DNA [0,5)}: dù tại từ \emph{“interleukin-2”} điểm riêng lẻ cho \texttt{B-protein} có thể cao, nhưng nếu chọn \texttt{B-protein} ở giữa một chuỗi \texttt{B-DNA ... I-DNA} thì bước chuyển \texttt{B-protein} $\to$ \texttt{I-DNA} sẽ bị trừ điểm nặng, giúp CRF giữ nguyên mạch \texttt{DNA} liền lạc ở tầng ngoài (sau khi tầng dưới đã tách riêng \texttt{protein} ra trước).
+
+\begin{table}[htbp]\centering\small
+\caption{Quy tắc chuyển tiếp hợp lệ trong sơ đồ BIO chuẩn trên GENIA ($c_1 \neq c_2$).}\label{tab:bio_constraints}
+\begin{tabularx}{\linewidth}{@{}lll>{\raggedright\arraybackslash}X@{}}\toprule Nhãn trước $y_{t-1}$ & Nhãn sau hợp lệ & Nhãn sau sai cú pháp & Ý nghĩa dễ hiểu\\\midrule
+\texttt{START} hoặc \texttt{O} & \texttt{O}, \texttt{B-$c$}, \texttt{STOP} & \texttt{I-$c$} & Không thể nối tiếp khi chưa có \texttt{B-}\\
+\texttt{B-$c_1$} & \texttt{I-$c_1$}, \texttt{B-$c$}, \texttt{O}, \texttt{STOP} & \texttt{I-$c_2$} & Mở thực thể mới hoặc nối tiếp cùng loại $c_1$\\
+\texttt{I-$c_1$} & \texttt{I-$c_1$}, \texttt{B-$c$}, \texttt{O}, \texttt{STOP} & \texttt{I-$c_2$} & Chỉ nối tiếp cùng loại $c_1$ hoặc kết thúc\\\bottomrule
+\end{tabularx}\end{table}
+
+\subhead{Huấn luyện (Forward--Backward) và Suy luận (Viterbi).}
+Xác suất của cả đường nhãn đúng $y^\star$ được tính bằng tỷ lệ giữa điểm của đường đó so với tổng điểm của tất cả $K^n$ đường nhãn có thể có trong tập $\mathcal{Y}(x)$:
+\[
+P(y \mid x) = \frac{\exp\big(S(x, y)\big)}{Z(x)},\qquad Z(x) = \sum_{y' \in \mathcal{Y}(x)} \exp\big(S(x, y')\big).
+\]
+Vì $K^n$ tăng theo cấp số mũ (với $K=11$ nhãn trên GENIA và câu dài 30 từ, $11^{30}$ là con số bất khả thi để liệt kê trực tiếp), CRF dùng quy hoạch động theo từng bước thời gian để tính gọn trong thời gian $O(nK^2)$ (Hình~\ref{fig:H09}):
+\begin{itemize}
+\item \textbf{Khi huấn luyện (thuật toán Forward--Backward):} Mô hình cực tiểu hóa hàm mất mát $\mathcal{L}_{\mathrm{CRF}} = \log Z(x) - S(x, y^\star)$. Thuật toán Forward đi từ đầu câu về cuối câu, ở mỗi bước $t$ gom tổng xác suất của mọi đường đi vào trạng thái $k$ bằng phép tính $\alpha_t(k) = u_t(k) + \mathrm{logsumexp}_{j=1}^{K}(\alpha_{t-1}(j) + A_{j,k})$. Trong PyTorch, để tránh tràn số khi tính $\exp$, phép $\mathrm{logsumexp}(a)$ luôn trừ đi giá trị lớn nhất $m = \max_j a_j$ trước rồi mới lấy hàm mũ: $m + \log\sum_j \exp(a_j - m)$.
+\item \textbf{Khi dự đoán (thuật toán Viterbi):} Thay vì lấy tổng các đường, ta chỉ cần giữ đường có điểm cao nhất tại mỗi bước bằng phép $\max$:
+\[
+ \delta_t(k) = u_t(k) + \max_{1 \le j \le K}\big(\delta_{t-1}(j) + A_{j,k}\big),\qquad
+ \psi_t(k) = \arg\max_{1 \le j \le K}\big(\delta_{t-1}(j) + A_{j,k}\big),
+\]
+                         rồi lần theo mảng đánh dấu $\psi_t$ từ cuối câu ngược về đầu câu để lấy chuỗi nhãn tốt nhất toàn cục.
+                         \end{itemize}
+                         \begin{figure}[htbp]\centering\includegraphics[width=0.9\linewidth]{H09.png}\caption{Lưới CRF và hai phép quy hoạch động. }\label{fig:H09}\end{figure}
+
+                         \subsection{Tích chập 1D (Conv1D), Chuẩn hóa tầng, Dropout và Pooling}
+                         \subhead{Biến đổi độ dài chuỗi bằng tích chập 1D ($k=2$).}
+                         Một phép tích chập 1 chiều (Conv1D) với kích thước cửa sổ $k$, bước trượt $s$ và số ô đệm 0 thêm vào mỗi đầu chuỗi $p$ sẽ biến chuỗi dài $T_{\mathrm{in}}$ thành chuỗi mới dài:
+                         \[
+                         T_{\mathrm{out}} = \left\lfloor \frac{T_{\mathrm{in}} + 2p - k}{s} \right\rfloor + 1.
+                         \]
+                         Pyramid dùng đúng công thức này với $k=2, s=1$ theo hai chiều ngược nhau (Hình~\ref{fig:H10}):
+                         \begin{itemize}
+                         \item \textbf{Đi lên thu gọn ($p=0$, không đệm):} $T_{\mathrm{out}} = T_{\mathrm{in}} - 1$. Mỗi ô mới thực chất ghép đôi hai biểu diễn đứng cạnh nhau ở tầng dưới rồi chiếu tuyến tính $W_c[h_i; h_{i+1}] + b_c$, nên một câu 7 từ lên tầng 2 còn 6 cặp 2-từ, lên tầng 3 còn 5 cụm 3-từ, cứ thế xếp thành kim tự tháp.
+                         \item \textbf{Đi xuống mở rộng ($p=1$, đệm 1 ô mỗi đầu):} $T_{\mathrm{out}} = T_{\mathrm{in}} + 1$. Nhờ thêm một vector 0 giả lập ở hai rìa, cửa sổ rộng 2 khi trượt qua chuỗi lại sinh ra đúng nhiều hơn một vị trí, giúp nhánh Inverse Pyramid truyền thông tin từ tầng đỉnh có độ dài ngắn trở xuống khớp với tầng thấp hơn liền kề.
+                         \end{itemize}
+
+                         \subhead{Chuẩn hóa tầng (Layer Normalization), Dropout và gộp vùng (Pooling).}
+                         Khi gộp nhiều câu dài ngắn khác nhau vào cùng một batch, các câu ngắn phải đệm thêm ký hiệu rỗng (padding) ở cuối cho bằng câu dài nhất. Nếu dùng Batch Normalization (tính trung bình và phương sai theo cả batch), tỷ lệ padding thay đổi sẽ làm thống kê bị lệch và kém ổn định khi batch nhỏ hoặc khi chạy thử từng câu một. Vì vậy, Pyramid dùng \textbf{Layer Normalization} \cite{ln} để tự chuẩn hóa ngay trên $H$ chiều của từng vị trí riêng lẻ (Bảng~\ref{tab:bn_vs_ln}):
+                         \[
+                         \mu = \frac{1}{H}\sum_{j=1}^{H} h_j,\qquad v = \frac{1}{H}\sum_{j=1}^{H}(h_j - \mu)^2,\qquad z_j = \gamma_j\frac{h_j - \mu}{\sqrt{v + \epsilon}} + \beta_j.
+                         \]
+                         Cùng với đó, kỹ thuật \textbf{Dropout} \cite{drop} ngẫu nhiên tắt bớt một tỷ lệ nút ($p_{\mathrm{drop}} = 0{,}40$, tăng lên $0{,}45$ khi ghép vector LM nhiều chiều) trong lúc huấn luyện và tự động bù tỷ lệ $1/(1-p_{\mathrm{drop}})$ để mạng không học vẹt vào một vài đặc trưng cố định.
+
+                         Cuối cùng, khi cần nén nhiều vector $\{h_i\}_{i \in G}$ thành một vector đại diện duy nhất $u_G$, có hai cách gộp phổ biến: \textbf{Mean Pooling} lấy trung bình cộng $u_G = |G|^{-1}\sum_{i\in G} h_i$ (chia đều gradient về tất cả các từ thành phần, được Ju B0 sử dụng để gộp thực thể); còn \textbf{Max Pooling} lấy giá trị lớn nhất theo từng chiều (chỉ đưa gradient về đúng từ giữ giá trị lớn nhất nên dễ bỏ sót các từ còn lại trong cụm). Kết quả thực nghiệm ở thí nghiệm A4 và A5 cho thấy cả hai cách gộp đơn giản này đều kém hơn phép chiếu $W_c[u_{\ell-1, i}; u_{\ell-1, i+1}] + b_c$ của Pyramid vì phép chiếu bảo toàn được thứ tự từ đứng trước và từ đứng sau.
+
+                         \begin{table}[htbp]\centering\small
+                         \caption{Khác biệt giữa Batch Normalization và Layer Normalization khi xử lý văn bản.}\label{tab:bn_vs_ln}
+                         \begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}\toprule Tiêu chí & Batch Normalization & Layer Normalization\\\midrule
+                         Phạm vi tính thống kê & Gom theo cả batch $(B \times T)$ & Tính riêng trong $H$ chiều của từng vị trí $(b,t)$\\
+                         Ảnh hưởng của padding & Dễ bị lệch theo độ dài câu trong batch & Không bị ảnh hưởng bởi các câu khác trong batch\\
+                         Chạy từng câu đơn ($B=1$) & Phải dùng thống kê lưu từ lúc huấn luyện & Tính đồng nhất ngay trên câu hiện tại\\\bottomrule
+                         \end{tabularx}\end{table}
+                         \begin{figure}[htbp]\centering\includegraphics[width=0.9\linewidth]{H10.png}\caption{Kernel rộng hai, padding và độ dài. }\label{fig:H10}\end{figure}
+
+                         \subsection{Hàm mất mát, Tối ưu hóa và Giải thích dự đoán bằng Gradient}
+                         \subhead{1) Mặt nạ padding và Hàm mất mát của Pyramid.}
+                         Trong một mini-batch kích thước $B$, một câu thứ $b$ dài thật $T_b$ token ($T_b \le T$) thì ở tầng $\ell$ chỉ có $T_b - \ell + 1$ ô đầu tiên là cửa sổ thật của câu, các ô còn lại là phần đệm padding. Để phần đệm này không làm nhiễu quá trình học, Pyramid gắn mặt nạ $m_{\ell bi} \in \{0, 1\}$ (bằng 1 nếu ô nằm trong câu thật, bằng 0 nếu là đệm) và chỉ cộng hàm mất mát Cross-Entropy trên các ô có $m_{\ell bi} = 1$:
+                         \[
+                         \mathcal{L}_{\mathrm{Pyr}} = -\sum_{\ell=1}^{D}\sum_{b=1}^{B}\sum_{i=0}^{T-\ell} m_{\ell bi}\log\left(\frac{\exp(z_{\ell bi, y_{\ell bi}})}{\sum_{k=1}^{K}\exp(z_{\ell bi, k})}\right).
+                         \]
+                         Ở đây $K$ là số nhãn BIO đầu ra (bao gồm cả các nhãn ghép bằng ký tự phân tách nếu trong dữ liệu có hai loại thực thể trùng khít biên). Khác với CRF của Ju B0 phải tính tuần tự qua thuật toán Forward--Backward, đạo hàm của hàm mất mát trên tại từng ô hợp lệ đơn giản là hiệu giữa xác suất dự đoán và nhãn đúng ($p_{\ell bi} - \mathbf{e}_{y_{\ell bi}}$), nên GPU tính song song toàn bộ kim tự tháp rất nhanh.
+
+                         \subhead{2) Thuật toán cập nhật trọng số (SGD Momentum và Adam).}
+                         Hai mô hình giữ nguyên bộ tối ưu hóa theo thiết lập gốc của từng tác giả:
+                         \begin{itemize}
+                         \item \textbf{Nhóm Pyramid dùng SGD + Momentum:} Ở bước học thứ $s$, bước cập nhật tích lũy quán tính theo hệ số $\mu=0{,}9$ ($v_s = \mu v_{s-1} + g_s + \lambda_{\mathrm{wd}}\theta_{s-1}$, rồi $\theta_s = \theta_{s-1} - \eta_s v_s$), kết hợp giảm dần tốc độ học theo công thức $\eta_s = \eta_0 / (1 + 0{,}05s/1000)$ với $\eta_0 = 0{,}01$ (có khảo sát $0{,}005$ và $0{,}02$ ở T1/T2) để lúc đầu tiến nhanh và cuối quá trình tinh chỉnh êm hơn.
+                         \item \textbf{Nhóm Ju B0 dùng Adam ($\eta = 10^{-4}$):} Tự động ước lượng trung bình trượt bậc một ($m_s$) và bậc hai ($v_s$) của gradient để điều chỉnh bước nhảy riêng cho từng tham số ($\theta_s = \theta_{s-1} - \frac{\eta}{\sqrt{\hat{v}_s}+\epsilon}\hat{m}_s$), giúp mô hình ổn định ngay cả khi số tầng giải mã thay đổi theo từng batch.
+                         \end{itemize}
+
+                         \subhead{3) Đo đóng góp của từng từ bằng Gradient (Saliency).}
+                         Khi mạng dự đoán ra một thực thể ở chế độ chạy thử \texttt{eval()}, làm sao biết mạng dựa vào những từ khóa nào trong câu để đưa ra kết luận đó? Nguyên lý rất tự nhiên: nếu ta thay đổi nhẹ giá trị biểu diễn đầu vào $x_t$ của từ thứ $t$ và thấy điểm dự đoán (logit) của thực thể đó thay đổi mạnh, thì từ thứ $t$ đóng vai trò rất quan trọng. Độ nhạy này chính là đạo hàm riêng $\nabla_{x_t}\text{logit}$ thu được khi lan truyền ngược từ điểm logit của từng span về lớp \texttt{token\_embedding}. Từ vector gradient này, đồ án tính hai chỉ số (chuẩn hóa về $[0, 1]$ trên từng câu để dễ so sánh):
+                         \begin{itemize}
+                         \item \textbf{Gradient L2:} $S^{\mathrm{L2}}_t = \|\nabla_{x_t}\text{logit}\|_2$ — cho biết từ nào có tác động mạnh nhất nếu bị nhiễu loạn.
+                         \item \textbf{Grad $\times$ Input:} $S^{\mathrm{GI}}_t = \|\nabla_{x_t}\text{logit} \odot x_t\|_2$ — nhân thêm chính giá trị đặc trưng của từ $x_t$ để lọc bớt các vị trí có gradient lớn nhưng vector đầu vào lại gần 0, giúp làm nổi rõ các từ khóa thật sự kích hoạt dự đoán.
+                         \end{itemize}
+                         Xếp các hàng kết quả theo từng span dự đoán và các cột theo từng token tạo thành biểu đồ \textbf{Heat Map Gradient 2D (\texttt{Span $\times$ Token})} trình bày ở Chương 5.
+
+                         \section{Mô hình Layered BiLSTM--CRF (B0)}
+                         \subsection{Kiến trúc và luồng xử lý}
+                         Mô hình B0 của Ju và cộng sự \cite{ju} áp dụng lặp đi lặp lại cùng một khối mã hóa BiLSTM (125 chiều mỗi hướng, tổng 250 chiều) và bộ giải mã CRF từ tầng trong ra tầng ngoài (Hình~\ref{fig:H03}). Ở tầng đầu tiên, mỗi token là một đơn vị đầu vào độc lập $[t, t+1)$. Sau khi Viterbi giải mã ra chuỗi nhãn BIO của tầng $j$, các thực thể vừa tìm được sẽ được lưu vào tập kết quả (chiếu về biên token gốc), đồng thời các trạng thái BiLSTM nằm trong cùng một thực thể được lấy trung bình thành một vector đại diện duy nhất: $u_G = |G|^{-1}\sum_{i\in G} h_i$.
+                         \begin{figure}[htbp]\centering\includegraphics[width=0.9\linewidth]{H03.png}\caption{Gộp thực thể trong Layered BiLSTM–CRF.}\label{fig:H03}\end{figure}
+
+                         \subsection{Hàm mất mát, điều kiện dừng và ví dụ chạy tay trên TRAIN 42}
+                         Các vector vùng vừa gộp cùng với các token đơn chưa gộp tạo thành chuỗi mới ngắn hơn để đưa trở lại chính khối BiLSTM--CRF ở tầng $j+1$. Quá trình dừng khi cả batch không còn phát hiện thực thể mới nào hoặc đạt trần số tầng xác định từ tập TRAIN. Hàm mất mát là tổng CRF negative log-likelihood trên tất cả các tầng đã thực thi:
+                         \[
+                         \mathcal{L}_{\mathrm{B0}} = \sum_{j=1}^{M_{\mathrm{batch}}} \big(\log Z^{(j)}(x^{(j)}) - S^{(j)}(x^{(j)}, y^{\star(j)})\big).
+                         \]
+                         Dù thao tác chọn nhãn đường Viterbi là rời rạc, gradient vẫn truyền ngược qua phép lấy trung bình về các trạng thái BiLSTM và bộ mã hóa ký tự.
+
+                         Minh họa trên câu \texttt{TRAIN 42} ($T=7$): ở \textbf{Tầng 1}, chuỗi gồm 7 nút tương ứng 7 token gốc; bộ giải mã CRF phát hiện thực thể trong cùng là \texttt{protein [1,2)} tại nút 1 (\emph{“interleukin-2”}) và giữ nguyên ánh xạ $[1,2)$. Khi sang \textbf{Tầng 2}, do thực thể vừa tìm được chỉ dài 1 token nên chuỗi vẫn có 7 nút nhưng nút 1 đã mang biểu diễn thực thể vừa gộp; lúc này khối BiLSTM--CRF tiếp tục giải mã ra thực thể bao ngoài \texttt{DNA [0,5)} phủ các nút $0\ldots 4$. Ở \textbf{Tầng 3}, năm token thuộc thực thể DNA được gộp thành một nút đơn duy nhất đại diện cho đoạn $[0,5)$ kèm hai nút còn lại (\emph{“expression”}, \emph{“.”}), chuỗi rút gọn còn 3 nút; không còn thực thể mới nào được phát hiện nên vòng lặp dừng. Tóm tắt quy trình giải mã lặp của B0 được mô tả ở khung dưới đây.
+
+                         \begin{center}
+                         \fbox{\begin{minipage}{.94\linewidth}\small
+                         \textbf{Thuật toán 4.1: Giải mã lặp Layered BiLSTM--CRF (B0)}\\
+                         \textbf{Đầu vào:} Chuỗi biểu diễn ban đầu $H^{(1)} = [x_0, \ldots, x_{T-1}]$, ánh xạ chỉ số $S^{(1)} = [(0,1), \ldots, (T-1, T)]$.\\
+                         \textbf{Đầu ra:} Tập thực thể dự đoán $\hat{E} = \emptyset$.\\
+                         1.\ \textbf{Với} $j = 1, 2, \ldots, J_{\max}$:\\
+                         2.\ \quad Tính trạng thái ẩn $Z^{(j)} = \mathrm{BiLSTM}(H^{(j)})$ và điểm phát xạ $U^{(j)} = W_{\mathrm{emit}}Z^{(j)} + b_{\mathrm{emit}}$.\\
+                         3.\ \quad Giải mã Viterbi trên $U^{(j)}$ và ma trận chuyển tiếp $A$ để thu chuỗi BIO $y^{(j)}$.\\
+                         4.\ \quad Trích tập thực thể $\mathcal{E}^{(j)}$ từ $y^{(j)}$; ánh xạ qua $S^{(j)}$ để thêm $(a, b, c)$ vào $\hat{E}$.\\
+                         5.\ \quad \textbf{Nếu} $\mathcal{E}^{(j)} = \emptyset$ trên toàn batch \textbf{thì dừng}.\\
+                         6.\ \quad Gộp mỗi vùng $G \in \mathcal{E}^{(j)}$ thành $u_G = |G|^{-1}\sum_{i\in G} Z^{(j)}_i$ và giữ nguyên các nút ngoài thực thể để tạo chuỗi rút gọn $H^{(j+1)}$ cùng bảng chỉ số $S^{(j+1)}$.
+                         \end{minipage}}
+                         \end{center}
+
+                         \section{Mô hình Pyramid-Basic}
+                         \subsection{Xây dựng cấu trúc kim tự tháp}
+                         Khác với B0, Pyramid-Basic không chờ kết quả giải mã ở tầng dưới mà xây dựng sẵn một kim tự tháp biểu diễn cho mọi độ dài cửa sổ từ $\ell=1$ đến $D=\min(T, L)$ (Hình~\ref{fig:H04}) \cite{wang}. Đầu tiên, chuỗi đầu vào đi qua một BiLSTM cấp câu (\texttt{sentence\_encoding}) để tạo trạng thái cơ sở $u_1 = S \in \mathbb{R}^{B\times T\times H}$ ($H=200$). Từ tầng $\ell \ge 2$, biểu diễn của cửa sổ $[i, i+\ell)$ được tính bằng cách ghép hai cửa sổ con kề nhau dài $\ell-1$:
+                         \[
+                         a_{\ell,i}=W_c[u_{\ell-1,i};u_{\ell-1,i+1}]+b_c,\qquad
+                         u_\ell=\mathrm{Drop}\!\left(D_\theta\big(\mathrm{Drop}(\mathrm{LN}(a_\ell))\big)\right),
+                         \]
+                         trong đó $D_\theta$ là bộ giải mã BiLSTM dùng chung trọng số qua tất cả các tầng (Hình~\ref{fig:H11}).
+                         \begin{figure}[htbp]\centering\includegraphics[width=0.9\linewidth]{H04.png}\caption{Cửa sổ từ ngắn lên dài của Pyramid-Basic.}\label{fig:H04}\end{figure}
+                         \begin{figure}[htbp]\centering\includegraphics[width=0.9\linewidth]{H11.png}\caption{Decoder dùng chung và các đầu ra theo tầng.}\label{fig:H11}\end{figure}
+
+                         \subsection{Biểu diễn thực thể dài, hàm mất mát và suy luận}
+                         Tại mỗi tầng $\ell$, lớp tuyến tính cuối tính vector logit trên các nhãn BIO (bao gồm cả các nhãn tổ hợp nối bằng dấu phân tách cho trường hợp nhiều loại thực thể có cùng cặp biên $[a,b)$). Theo quy ước mã hóa của Pyramid, với mỗi đáp án $(a, b, c)$, độ dài $w = b - a$ xác định vị trí gán nhãn trên kim tự tháp giới hạn chiều sâu $L$:
+                         \begin{itemize}
+                         \item Nếu $w \le L$: thực thể được gán nhãn đơn \texttt{B-$c$} tại đúng tầng $\ell = w$ (tương ứng độ sâu $d = w - 1$) ở chỉ số bắt đầu $i = a$, vì mỗi ô tại tầng này khớp chính xác với toàn bộ khoảng $[a, a+w)$.
+                         \item Nếu $w > L$: nhãn được đặt ở tầng cao nhất $d = L - 1$ dưới dạng chuỗi BIO dài $w - L + 1$ ô liên tiếp (bắt đầu bằng \texttt{B-$c$} tại $i = a$ và các nhãn \texttt{I-$c$} cho tới $i = b - L$). Khi suy luận giải mã chuỗi BIO tại tầng đỉnh, một đoạn liên tiếp $[a, b')$ ở độ sâu $d$ sẽ được cộng thêm $d$ vào biên phải để khôi phục đúng khoảng gốc $[a, b' + d) = [a, b)$.
+                         \end{itemize}
+                         Minh họa với câu \texttt{TRAIN 42} ($T=7$) khi đặt $L=4$: kim tự tháp gồm 4 tầng với số ô lần lượt là $7, 6, 5, 4$ (tổng cộng $S_4 = 22$ vị trí). Thực thể con \texttt{protein [1,2)} dài 1 token được đặt ở tầng đáy ($\ell=1$, $d=0$) tại ô $i=1$; thực thể cha \texttt{DNA [0,5)} dài 5 token vượt quá $L=4$ nên được mã hóa tại tầng đỉnh ($\ell=4$, $d=3$) bằng nhãn \texttt{B-DNA} tại ô $i=0$ và \texttt{I-DNA} tại ô $i=1$. Khi giải mã tầng 4, chuỗi BIO \texttt{[0, 2)} cộng thêm độ sâu $d=3$ cho lại chính xác khoảng \texttt{[0, 5)}.
+
+                         Hàm mất mát là tổng cross-entropy có mặt nạ (mask $m_{\ell bi} \in \{0,1\}$ nhằm loại bỏ các vị trí padding ở cuối các câu ngắn trong batch) trên tất cả các vị trí hợp lệ ở mọi tầng:
+                         \[
+                         \mathcal L=-\sum_{\ell=1}^{D}\sum_{b=1}^{B}\sum_{i=0}^{T-\ell} m_{\ell bi}\log\mathrm{softmax}(z_{\ell bi})_{y_{\ell bi}}.
+                         \]
+                         Khi suy luận, mô hình lấy argmax ở từng ô hợp lệ, giải mã BIO theo tầng rồi hợp nhất tập các bộ ba $(a, b, c)$ thu được trên toàn câu.
+
+                         \section{Mô hình Pyramid-Full}
+                         \subsection{Cơ chế Inverse Pyramid và luồng truyền hai chiều}
+                         Ở Pyramid-Basic, thông tin chỉ chảy một chiều từ từ đơn ở đáy lên cụm dài ở đỉnh. Điều này khiến một thực thể ngắn ở tầng thấp đôi khi thiếu mất ngữ cảnh bao quanh để phân loại cho chuẩn. Chẳng hạn, ở câu \emph{“mouse interleukin-2 receptor alpha gene”}, chính các từ đứng sau như \emph{“receptor alpha gene”} giúp khẳng định khung lớn là \texttt{DNA}, và ngược lại bối cảnh của toàn cụm danh từ giúp tầng thấp phân biệt rạch ròi vai trò của từ nằm bên trong.
+
+                         Để bổ sung chiều thông tin ngược lại này, \textbf{Pyramid-Full} giữ nguyên toàn bộ nhánh đi lên ($u_1, \ldots, u_D$) của Basic và ghép thêm nhánh \textbf{Inverse Pyramid} đi từ đỉnh $D$ trở về đáy (Hình~\ref{fig:H05}). Cụ thể, tại đỉnh $D$ ta khởi tạo trạng thái biên bằng không ($v_D = 0 \in \mathbb{R}^{B \times (T-D+1) \times H}$). Sau đó, ở mỗi bước đi xuống $\ell = D-1, \ldots, 1$, trạng thái tầng trên $[v_{\ell+1}; u_{\ell+1}]$ được đưa qua lớp tích chập có đệm 1 ô mỗi đầu ($k=2, p=1$) để kéo dài chuỗi thêm 1 vị trí cho khớp với tầng $\ell$, rồi đi qua khối giải mã đi xuống $F$:
+                         \[
+                         v_\ell=F\!\left(\mathrm{Conv1D}_{k=2,p=1}([v_{\ell+1};u_{\ell+1}])\right).
+                         \]
+                         Trên ví dụ câu dài 7 token với $L=4$, nhánh đi xuống bắt đầu từ $v_4$ gồm 4 vị trí, mở rộng thành $v_3$ gồm 5 vị trí, rồi $v_2$ gồm 6 vị trí và cuối cùng là $v_1$ gồm đủ 7 vị trí ở tầng đáy. Khi phân loại ở tầng $\ell$, hai vector đi lên và đi xuống được ghép lại thành $[u_\ell; v_\ell] \in \mathbb{R}^{2H}$ trước khi đưa qua lớp tuyến tính cuối $W_f[u_\ell; v_\ell] + b_f$. Về chi phí tính toán, nhánh đi lên tính $S_D = DT - D(D-1)/2$ vị trí, còn nhánh đi xuống tính thêm $S_D - (T-D+1)$ vị trí (trừ đỉnh $v_D = 0$), nên tổng khối lượng tính toán gần gấp đôi Pyramid-Basic (Bảng~\ref{tab:basic_vs_full}). Riêng với câu chỉ có 1 token ($T=1$), kim tự tháp chỉ có 1 tầng ($D=1$) nên nhánh đi xuống không chạy và gradient chỉ đi qua nhánh đi lên.
+                         \begin{figure}[htbp]\centering\includegraphics[width=0.9\linewidth]{H05.png}\caption{Nhánh Inverse Pyramid và điểm nối. }\label{fig:H05}\end{figure}
+
+                         \begin{table}[htbp]\centering\small\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}\toprule Thuộc tính & Pyramid-Basic & Pyramid-Full\\\midrule
+                         Luồng thông tin & Chỉ đi lên từ cửa sổ nhỏ lên lớn & Hai chiều: đi lên và đi xuống (Inverse)\\
+                         Vector phân loại & $u_\ell \in \mathbb{R}^H$ & $[u_\ell; v_\ell] \in \mathbb{R}^{2H}$\\
+                         Thành phần bổ sung & — & Lớp tích chập \texttt{split\_layer} Conv1D và đầu chiếu $2H$\\
+                         Vị trí tính toán & $S_D=DT-D(D-1)/2$ & Thêm $S_D-(T-D+1)$ vị trí ở nhánh đi xuống\\\bottomrule\end{tabularx}\caption{So sánh kiến trúc Pyramid-Basic và Pyramid-Full.}\label{tab:basic_vs_full}\end{table}
+
+                         \subsection{Đối chiếu kích thước Tensor thực tế qua các khối xử lý}
+                         Để hình dung trực quan chi phí bộ nhớ và tính toán giữa các kiến trúc, Bảng~\ref{tab:tensor_shapes} theo dõi kích thước tensor cho một mini-batch giả định có $B=64$ câu, chiều dài đệm $T=30$ token và độ sâu tối đa $L=16$ ($D = \min(30, 16) = 16$). Ở Ju B0 ($B=10$), kích thước chuỗi ở tầng $j+1$ không cố định mà co rút theo số lượng thực thể tìm được ở tầng $j$; trong khi ở Pyramid, mọi tầng đều có kích thước xác định trước, giúp cấp phát bộ nhớ liên tục trên GPU và lý giải sự tăng mạnh về VRAM khi nâng $L$ từ 8 lên 16--32 (Bảng VRAM ở Chương 5).
+
+                         \begin{table}[htbp]\centering\small
+                         \caption{Kích thước tensor tại các bước chính của Pyramid ($B=64, T=30, L=16, H=200$).}\label{tab:tensor_shapes}
+                         \begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}\toprule Tầng / Khối & Kích thước tensor & Ghi chú kiến trúc\\\midrule
+                         Đầu vào ghép $[w_t; q_t]$ & $64 \times 30 \times 260$ & BioWordVec (200) + Char-BiLSTM (60)\\
+                         Đầu vào có LM (ví dụ H3) & $64 \times 30 \times 3.584$ & Cộng thêm BioBERT (1.024) + Flair (2.300)\\
+                         Cơ sở $u_1$ (\texttt{sentence\_encoding}) & $64 \times 30 \times 200$ & Qua chiếu tuyến tính và BiLSTM cấp câu\\
+                         Nhánh đi lên tầng $\ell \in [1..16]$ & $64 \times (31 - \ell) \times 200$ & Tầng đỉnh $\ell=16$ có $30 - 16 + 1 = 15$ vị trí\\
+                         Nhánh đi xuống tầng $\ell \in [1..15]$ & $64 \times (31 - \ell) \times 200$ & Sinh từ $\mathrm{Conv1D}_{k=2,p=1}([v_{\ell+1}; {\ell+1}])$\\
+                         Đầu ra logit Basic / Full & $64 \times (31 - \ell) \times K$ & Chiếu từ $H=200$ (Basic) hoặc $2H=400$ (Full)\\\bottomrule
+                         \end{tabularx}\end{table}
+
+                         \subsection{Phân tích độ phức tạp tính toán và quy mô tham số}
+                         Về mặt giải thuật trên một câu dài $T$ với độ sâu $D = \min(T, L)$, nhánh đi lên của Pyramid-Basic xử lý tổng cộng $S_D = DT - \frac{D(D-1)}{2}$ vị trí qua bộ giải mã BiLSTM dùng chung ($O(S_D \cdot H^2)$); nhánh đi xuống của Pyramid-Full xử lý thêm $S_D - (T - D + 1)$ vị trí qua lớp tích chập \texttt{split\_layer} và bộ giải mã đi xuống, khiến khối lượng tính toán xấp xỉ gấp đôi Basic nhưng độ phức tạp theo $T$ vẫn giữ ở mức tuyến tính $O(TD H^2)$ khi $D \le L$ là hằng số (thay vì bậc hai $O(T^2)$ của lưới cặp từ). Bảng~\ref{tab:param_counts} đối chiếu số lượng tham số thực tế đo được từ các checkpoint đã huấn luyện trên GENIA V1.
+
+                         \begin{table}[htbp]\centering\small
+                         \caption{Quy mô tham số đo thực tế trên các kiến trúc đối chứng (tính cả ma trận BioWordVec cố định).}\label{tab:param_counts}
+                         \begin{tabularx}{\linewidth}{@{}lr>{\raggedright\arraybackslash}X@{}}\toprule Mô hình / Biến thể & Tổng số tham số & Nguyên nhân cấu trúc chính\\\midrule
+                         Ju BiLSTM--CRF (B0) & 3.484.282 & BiLSTM 250d + CRF + char-BiLSTM 50d (không có tầng chiếu kim tự tháp)\\
+                         Pyramid-Basic (R0) & 4.223.740 & Thêm tầng chiếu $W_c$ ($2H \to H$) và bộ giải mã chia sẻ $D_\theta$ ($H=200$)\\
+                         Pyramid-Full (R1) & 4.411.980 & Thêm lớp tích chập \texttt{split\_layer} và đầu phân loại $2H$ chiều\\
+                         Basic decoder riêng (A3) & 7.855.780 & Nhân bản $D_\theta$ riêng cho từng tầng $\ell=1\ldots 16$, tăng gần gấp đôi tham số\\\bottomrule
+                         \end{tabularx}\end{table}
+
+                         \subsection{Dòng truyền gradient qua nhánh đi xuống}
+                         Thuật toán 4.2 tóm tắt lại toàn bộ đường đi của dữ liệu trong hai biến thể Pyramid. Một câu hỏi quan trọng khi kiểm thử mô hình là: nhánh Inverse Pyramid có thật sự học được gì hay chỉ làm tăng thêm tham số? Xét điểm dự đoán $z_{\ell, i, c}$ ở tầng thấp $\ell$, vì vector đưa vào lớp phân loại gồm hai nửa $[u_\ell; v_\ell]$, nên khi tính đạo hàm ngược về đầu vào $x_t$, gradient được tách thành tổng của hai đường:
+                         \[
+                         \frac{\partial z_{\ell, i, c}}{\partial x_t} = \frac{\partial z_{\ell, i, c}}{\partial u_\ell}\frac{\partial u_\ell}{\partial x_t} + \frac{\partial z_{\ell, i, c}}{\partial v_\ell}\sum_{k=\ell+1}^{D}\frac{\partial v_\ell}{\partial u_k}\frac{\partial u_k}{\partial x_t}.
+                         \]
+                         Đường thứ nhất đi thẳng xuống chính các từ nằm trong đoạn $[i, i+\ell)$, còn đường thứ hai đi ngược lên các lớp \texttt{split\_layer} ở tầng $k > \ell$ rồi mới tỏa xuống những từ ngữ cảnh bao quanh bên ngoài. Nói cách khác, nhờ cấu trúc này mà dự đoán ở tầng thấp có thể nhận được ảnh hưởng từ các từ nằm cách đó nhiều bước trên cụm lớn hơn điều sẽ được kiểm chứng trực tiếp bằng Heat Map Gradient ở Chương 5.
+
+                         \begin{center}
+\fbox{\begin{minipage}{.94\linewidth}
+\small
+\textbf{Thuật toán 4.2: Lan truyền thẳng và giải mã Pyramid-Basic / Pyramid-Full} \\
+\textbf{Đầu vào:} Chuỗi $x = [x_0, \ldots, x_{T-1}]$, độ sâu tối đa $L$, cờ chế độ \texttt{inverse} $\in \{\text{False}, \text{True}\}$. \\
+1. \ Tính $D = \min(T, L)$ và trạng thái cơ sở $u_1 = \mathrm{BiLSTM}_{\mathrm{sent}}(x) \in \mathbb{R}^{B \times T \times H}$. \\
+2. \ \textbf{Với} $\ell = 2, \ldots, D$: tính $u_\ell = \mathrm{Drop}(D_\theta(\mathrm{Drop}(\mathrm{LN}(a_\ell))))$. \\
+3. \ \textbf{Nếu} \texttt{inverse} = False: đặc trưng phân loại $h_\ell = u_\ell$ cho mọi $\ell = 1 \ldots D$. \\
+4. \ \textbf{Nếu} \texttt{inverse} = True (Full): khởi tạo $v_D = 0$; \textbf{với} $\ell = D-1, \ldots, 1$, tính $v_\ell = F(\mathrm{Conv1D}_{k=2, p=1}([v_{\ell+1}; u_{\ell+1}]))$ và ghép $h_\ell = [u_\ell; v_\ell] \in \mathbb{R}^{B \times (T-\ell+1) \times 2H}$. \\
+5. \ \textbf{Với} $\ell = 1 \ldots D$: tính $z_\ell = W_{\mathrm{cls}} h_\ell + b_{\mathrm{cls}}$; giải mã chuỗi BIO từ $\arg\max z_\ell$ (cộng thêm $\ell-1$ vào biên phải tại tầng đỉnh $\ell=L$ khi $T > L$) và hợp nhất vào $\hat{E}$.
+\end{minipage}}
+\end{center}
+
+                         \subhead{So sánh trực tiếp cách ba mô hình xử lý một tình huống khó.}
+                         Để khép lại phần kiến trúc, Bảng~\ref{tab:three_models_trace} đặt ba mô hình đối chứng cạnh nhau trên cùng hai tình huống dễ gặp trong tập dữ liệu: thực thể lồng nhau và thực thể quá dài ($w > L$). Qua đó có thể thấy rõ vì sao Pyramid giải quyết được điểm nghẽn lan truyền lỗi của Ju B0, đồng thời đánh đổi bằng việc phải đánh giá toàn bộ các cửa sổ thay vì gộp gọn chuỗi.
+
+                         \begin{table}[htbp]\centering\small
+                         \caption{Đối chiếu cách xử lý của Ju (B0), Pyramid-Basic và Pyramid-Full trên cùng bài toán.}\label{tab:three_models_trace}
+                         \begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}\toprule Đặc điểm so sánh & Ju (B0) & Pyramid-Basic & Pyramid-Full\\\midrule
+                         Thứ tự phát hiện lồng & Tìm con trước, gộp lại rồi mới tìm cha & Xếp sẵn mọi tầng, dự đoán song song & Xếp sẵn mọi tầng + truyền ngữ cảnh từ đỉnh xuống đáy\\
+                         Khi tầng dưới đoán sót & Tầng trên nhận chuỗi sai, rất khó sửa & Các tầng trên vẫn nhìn từ chuỗi gốc nên không bị gãy & Các tầng vẫn giữ nguyên từ gốc và có thêm ngữ cảnh đỉnh\\
+                         Thực thể dài $w > L$ & Cần số vòng lặp đủ lớn đến khi gộp hết & Đặt nhãn BIO nối tiếp tại tầng đỉnh $d = L-1$ & Giống Basic, cộng thêm đặc trưng đi xuống $v_L=0$\\
+                         Ràng buộc chuyển nhãn & Ma trận chuyển tiếp CRF toàn cục & Khớp theo độ dài cửa sổ tầng $\ell$ + ghép BIO & Giống Basic, tăng cường ngữ cảnh biên từ $v_\ell$\\\bottomrule
+                         \end{tabularx}\end{table}
+
+                         \section{Tích hợp mô hình ngôn ngữ tiền huấn luyện}
+                         \subhead{Cấu trúc điểm nhập và ma trận chiếu giảm chiều.}
+                         Trong các biến thể H1--H6, vector ngữ cảnh trích xuất sẵn từ BioBERT (1.024 chiều), ALBERT (4.096 chiều) hoặc Flair (2.300 chiều) được ghép trực tiếp với biểu diễn đầu vào trước tầng chiếu tuyến tính thành không gian ẩn $H=200$ chiều của kim tự tháp (Hình~\ref{fig:H06}). Gọi $e_t^{\mathrm{LM}} \in \mathbb{R}^{d_{\mathrm{LM}}}$ là vector LM đã căn chỉnh về token thứ $t$ của GENIA, phép biến đổi đầu vào có dạng:
+                         \[
+                         u_{1,t}^{\mathrm{in}} = W_{\mathrm{enc}}\big[E_{\mathrm{word}}[w_t];\, q_t;\, e_t^{\mathrm{LM}}\big] + b_{\mathrm{enc}},\qquad
+                         W_{\mathrm{enc}} \in \mathbb{R}^{H \times (200 + 60 + d_{\mathrm{LM}})}.
+                         \]
+                         Khi kết hợp nhiều nguồn LM, các vector được nối theo thứ tự cố định nhằm bảo đảm tính nhất quán giữa lúc trích xuất cache và lúc suy luận, đồng thời áp dụng tỷ lệ dropout tăng từ 0,40 lên 0,45 để giảm hiện tượng phụ thuộc quá mức vào không gian đặc trưng đóng băng có số chiều rất lớn (Bảng~\ref{tab:lm_variants}).
+
+                         \begin{table}[htbp]\centering\small
+                         \caption{Tổng hợp kích thước vector đặc trưng và cấu hình của sáu biến thể LM (H1--H6).}\label{tab:lm_variants}
+                         \begin{tabular}{@{}llllrr@{}}\toprule Mã & Kiến trúc lõi & Nguồn LM kết hợp & Thứ tự ghép & $d_{\mathrm{LM}}$ & Dropout\\\midrule
+                         H1 & Pyramid-Basic & BioBERT Large & BioBERT & 1.024 & 0,45\\
+                         H2 & Pyramid-Basic & ALBERT xxLarge & ALBERT & 4.096 & 0,45\\
+                         H3 & Pyramid-Basic & BioBERT + Flair & BioBERT $\oplus$ Flair & 3.324 & 0,45\\
+                         H4 & Pyramid-Basic & ALBERT + Flair & ALBERT $\oplus$ Flair & 6.396 & 0,45\\
+                         H5 & Pyramid-Basic & BioBERT + ALBERT & BioBERT $\oplus$ ALBERT & 5.120 & 0,45\\
+                         H6 & Pyramid-Full & BioBERT + Flair & BioBERT $\oplus$ Flair & 3.324 & 0,45\\\bottomrule
+                         \end{tabular}\end{table}
+                         \begin{figure}[htbp]\centering\includegraphics[width=0.9\linewidth]{H06.png}\caption{Điểm nhập đặc trưng LM.}\label{fig:H06}\end{figure}
+
+                         \section{Triển khai và kiểm thử mô hình}
+                         \subsection{Kiểm thử và xác minh tính đúng đắn}
+                         Mô hình Pyramid được tái lập dựa trên mã nguồn chính thức của tác giả, còn mô hình nền Ju (B0) được chuyển từ Chainer sang PyTorch kèm bộ chuyển đổi định dạng JSON sang chuỗi BIO nhiều tầng theo thứ tự từ trong ra ngoài. Trước khi tiến hành huấn luyện chính thức trên toàn bộ 40 lượt, hệ thống được kiểm tra theo quy trình ở Hình~\ref{fig:H13} và Bảng~\ref{tab:sanity_checks} nhằm bảo đảm đường nạp dữ liệu, mặt nạ padding, đóng băng embedding, lan truyền gradient và nạp lại checkpoint hoạt động chính xác.
+
+                         \begin{longtable}{@{}>{\raggedright\arraybackslash}p{.20\linewidth}>{\raggedright\arraybackslash}p{.38\linewidth}>{\raggedright\arraybackslash}p{.34\linewidth}@{}}\caption{Các phép kiểm thử kỹ thuật trước khi huấn luyện chính thức.}\label{tab:sanity_checks}\\\toprule Đối tượng kiểm tra & Cách thực hiện & Tiêu chí đạt\\\midrule\endfirsthead\toprule Đối tượng & Cách thực hiện & Tiêu chí đạt\\\midrule\endhead
+                         Mã hóa và giải mã nhãn & Cho các câu có thực thể lồng nhau đi qua bộ nạp và bộ giải mã ở từng độ sâu $L$. & Khôi phục chính xác toàn bộ tập nhãn chuẩn gốc.\\
+                         Batch, padding và mask & Ghép batch gồm các câu khác độ dài; đối chiếu kích thước và giá trị mask từng tầng. & Mask khớp chính xác $n-\ell+1$; vị trí padding không góp vào loss.\\
+                         Khóa từ điển & So sánh bảng từ vựng TRAIN trước và sau khi đọc dữ liệu VALID/TEST. & Từ mới quy về UNK; không làm thay đổi kích thước hay chỉ số từ điển.\\
+                         Forward và backward & Chạy trên mini-batch thật, kiểm tra giá trị loss hữu hạn và gradient theo từng nhóm tham số. & Không có NaN/Inf; BioWordVec giữ nguyên, các lớp học nhận gradient.\\
+                         Lưu và nạp checkpoint & Lưu trọng số, cấu hình và chạy lại cùng mẫu câu ở chế độ \texttt{eval()}. & Logits từng tầng và tập thực thể dự đoán trùng khớp hoàn toàn.\\
+                         Ghi nhớ mẫu nhỏ & Huấn luyện cô lập trên hai câu TRAIN 42 và 67 có thực thể lồng nhau. & Mô hình hội tụ và dự đoán chính xác 5/5 thực thể ở \texttt{eval()}.\\\bottomrule
+                         \end{longtable}
+
+                         Kết quả kiểm tra ghi nhớ trên hai câu TRAIN 42 và 67 (tổng cộng 5 thực thể lồng nhau) cho thấy cả ba kiến trúc đều đạt độ chính xác 5/5 (Bảng dưới). Theo dõi chi tiết trên Pyramid-Full cũng xác nhận nhánh tích chập \texttt{split} nhận gradient ổn định (norm sau clipping đạt 0,359) và không phát sinh lỗi số học trong quá trình tối ưu.
+                         \begin{center}\small\begin{tabular}{@{}lrrrrr@{}}\toprule Hệ & Bước hội tụ & Loss đầu & Loss cuối & Số bản ghi hook & Kết quả\\\midrule
+                         B0 & 261 & 44,45 & 3,19 & 27 & 5/5\\
+                         Basic & 538 & 446,46 & 2,11 & 54 & 5/5\\
+                         Full & 351 & 433,52 & 2,76 & 36 & 5/5\\\bottomrule\end{tabular}\end{center}
+                         \begin{figure}[htbp]\centering\includegraphics[width=0.9\linewidth]{H13.png}\caption{Trình tự kiểm thử mạng. }\label{fig:H13}\end{figure}
+
+                         \subsection{Quy tắc chuyển mã nguồn và bảo toàn tái lập}
+                         Để kết quả đối chứng giữa hai công trình gốc công bố năm 2018 và năm 2020 không bị sai lệch bởi khác biệt khung phần mềm (framework) hay định dạng đầu vào, quá trình cài đặt tuân thủ bốn quy tắc kỹ thuật bắt buộc:
+                         \begin{itemize}
+                         \item \textbf{Chuyển đổi B0 từ Chainer sang PyTorch:} Bảo toàn nguyên vẹn kích thước ẩn BiLSTM 250 chiều (125 mỗi hướng), bộ mã hóa ký tự 50 chiều ($2 \times 25$), phép gộp trung bình vector trạng thái và hàm mất mát CRF negative log-likelihood; bổ sung bộ chuyển đổi JSON GENIA V1 thành chuỗi BIO phân tầng từ trong ra ngoài theo đúng quy ước bài báo gốc.
+                         \item \textbf{Bộ bảo vệ từ điển (\emph{Vocabulary Guard}):} Chỉ cho phép sinh từ điển từ và ký tự trên đúng tập TRAIN đã lọc rò rỉ, ghi khóa chỉ số từ điển cố định trước khi nạp bất kỳ mẫu VALID hay TEST nào.
+                         \item \textbf{Cô lập tuyệt đối tập TEST (\emph{TEST Gate}):} Trong suốt quá trình huấn luyện, lựa chọn siêu tham số và dừng sớm, tập TEST hoàn toàn không tham gia tính toán hay chọn checkpoint; toàn bộ kết quả TEST chỉ được chấm một lần từ checkpoint tốt nhất trên VALID.
+                         \item \textbf{Khắc phục tương thích số học NumPy/PyTorch:} Kiểm tra đồng nhất logits suy luận ở chế độ \texttt{eval()} trên cả GPU huấn luyện lẫn môi trường CPU/GPU phục vụ demo.
+                         \end{itemize}
+
+                         \chapter{Thiết lập thực nghiệm và kết quả}
+
+                         \section{Thiết lập và phương pháp đánh giá}
+                         \subsection{Môi trường và siêu tham số huấn luyện}
+                         Các thí nghiệm huấn luyện chính thức được thực hiện trên GPU Tesla T4 (Kaggle, PyTorch 2.11.0+cu130, CUDA 13.0). Đối với Pyramid, kích thước ẩn $H=200$, embedding từ BioWordVec 200 chiều đóng băng, embedding ký tự 60 chiều, batch size 64, dropout 0,4 (hoặc 0,45 khi có LM), tối ưu hóa bằng SGD (momentum 0,9, weight decay $10^{-8}$, tốc độ học ban đầu $\eta_0 = 0{,}01$ giảm dần theo bước $\eta_s = \eta_0 / (1 + 0{,}05s/1000)$). Đối với mô hình nền B0, kích thước ẩn mỗi hướng 125, embedding ký tự 25, batch size 10, dropout 0,5 và tối ưu hóa bằng Adam ($\mathrm{LR}=10^{-4}$, weight decay $10^{-4}$). Cả hai mô hình đều cắt ngưỡng gradient (gradient clipping) theo global norm bằng 5.
+
+                         \subsection{Chính sách chọn checkpoint, dừng sớm và Random Seed}
+                         Tại mỗi epoch, mô hình được đánh giá trên toàn bộ tập VALID ở chế độ \texttt{eval()}; checkpoint tốt nhất được lưu lại khi điểm VALID F1 tăng nghiêm ngặt (Hình~\ref{fig:H12}). Quá trình huấn luyện tối đa 200 epoch và áp dụng dừng sớm (early stopping) sau epoch 30 nếu 20 epoch liên tiếp không cải thiện điểm VALID F1 ($\delta=0$). Ba seed của B0 (42, 43, 44) đều hội tụ và dừng sớm tại các epoch 115, 105 và 148 (đạt đỉnh ở 95, 85 và 128). Các thí nghiệm chính RQ1, RQ2 chạy đủ 3 seed (42, 43, 44), còn các nhánh mở rộng (H, A, T) chạy tại seed 42.
+                         \begin{figure}[htbp]\centering\includegraphics[width=0.9\linewidth]{H12.png}\caption{Huấn luyện và lựa chọn checkpoint. }\label{fig:H12}\end{figure}
+
+                         \subsection{Thước đo đánh giá và ý nghĩa thống kê trên dữ liệu mất cân bằng}
+                         Mô hình được chấm theo tiêu chí \textbf{Exact Match}: một dự đoán tính là đúng khi trùng khớp hoàn toàn chỉ số câu, vị trí bắt đầu $a$, vị trí kết thúc $b$ và loại thực thể $c$. Trên toàn bộ tập đánh giá, các số đếm được cộng gộp toàn cục (micro-averaging) trước khi tính:
+                         \[
+                         P = \frac{\sum_c TP_c}{\sum_c (TP_c+FP_c)},\qquad
+                         R = \frac{\sum_c TP_c}{\sum_c (TP_c+FN_c)},\qquad
+                         F_1 = \frac{2PR}{P+R}.
+                         \]
+                         Cách tính Micro-F1 phản ánh chính xác chất lượng dự đoán trên tổng số thực thể của tập benchmark chuẩn, nhưng cần lưu ý rằng do lớp \texttt{protein} chiếm hơn 55\% tổng số thực thể trong GENIA V1 trong khi \texttt{RNA} chỉ chiếm dưới 2,5\%, biến động nhỏ trên các lớp đa số có tác động lớn hơn đến điểm tổng hợp so với các lớp thiểu số. Tốc độ suy luận (throughput) được đo bằng số token VALID xử lý mỗi giây trên Tesla T4 s (warm-up) và đồng bộ CUDA, lấy trung vị qua 3 lượt ở các kích thước batch 1, 4, 16 và 64. Với các cấu hình 3 seed, kết quả báo cáo theo trung bình mẫu $\bar x$ và độ lệch chuẩn mẫu hiệu chỉnh Bessel $s = \sqrt{\frac{1}{N-1}\sum_{i=1}^N (x_i - \bar x)^2}$.
+
+                         \subsection{Thiết kế ma trận thực nghiệm}
+                         Tổng cộng có 22 cấu hình và 40 lượt huấn luyện độc lập (chi tiết tại Phụ lục~A và B): 9 cấu hình chính chạy 3 seed (B0, Basic và Full tại $L \in \{4,8,16,32\}$) cùng 13 cấu hình đơn seed khảo sát LM (H1--H6), ablation (A1--A5) và tốc độ học (T1, T2).
+
+                         \section{RQ1: So sánh B0 và Pyramid}
+                         Bảng dưới đây đối chiếu hiệu năng trên tập TEST của mô hình nền Ju BiLSTM--CRF (B0) với Pyramid-Basic và Pyramid-Full tại $L=16$ (không dùng LM, trung bình qua 3 seed):
+                         \begin{center}\small\begin{tabular}{@{}lrrr@{}}\toprule Hệ & Precision & Recall & F1\\\midrule
+                         B0 & 76,19 $\pm$ 0,24 & 69,50 $\pm$ 0,30 & 72,69 $\pm$ 0,21\\
+                         Basic L16 & 78,11 $\pm$ 0,39 & 75,08 $\pm$ 0,93 & 76,56 $\pm$ 0,34\\
+                         Full L16 & 78,21 $\pm$ 0,59 & 74,10 $\pm$ 1,36 & 76,10 $\pm$ 0,65\\\bottomrule\end{tabular}\par\smallskip{\footnotesize Kết quả trên TEST V1 (\%), trung bình và độ lệch chuẩn mẫu qua 3 seed.}\end{center}
+                         Trên cùng tập dữ liệu và cùng tiêu chí đánh giá, Pyramid-Full đạt F1 cao hơn B0 3,41 điểm phần trăm, còn Pyramid -Basic cao hơn B0 3,87 điểm. Mức cải thiện lớn nhất đến từ chỉ số Recall (tăng 4,6--5,6 điểm), cho thấy cấu trúc cửa sổ đa tầng giúp hạn chế tình trạng bỏ sót thực thể so với cơ chế gộp tuần tự dễ lan truyền lỗi của B0.
+
+                         \section{RQ2: Độ sâu L, Inverse Pyramid và chi phí tính toán}
+                         \subsection{Ảnh hưởng đến tốc độ xử lý và tài nguyên}
+                         Bảng dưới đây ghi nhận tốc độ suy luận (token/giây) trên tập VALID và thông số huấn luyện tiêu biểu trên GPU Tesla T4. Ở tất cả 16 cặp $(L, \text{batch})$, Pyramid-Basic đều nhanh hơn Pyramid-Full do không phải chạy nhánh tích chập và giải mã đi xuống. Khi tăng độ sâu $L$ từ 4 lên 32, thông lượng suy luận tại batch 64 giảm hơn 4 lần ở Basic (từ 45.677 xuống 10.014 token/giây) và gần 6 lần ở Full (từ 43.935 xuống 7.619 token/giây).
+
+                         \begin{center}\small\begin{tabular}{@{}lrrrrrrrr@{}}\toprule
+                         $L$ & \multicolumn{2}{c}{Batch 1} & \multicolumn{2}{c}{Batch 4} & \multicolumn{2}{c}{Batch 16} & \multicolumn{2}{c}{Batch 64}\\
+                         & Basic & Full & Basic & Full & Basic & Full & Basic & Full\\\midrule
+                         4 & 6.288 & 4.660 & 18.913 & 14.898 & 42.756 & 38.885 & 45.677 & 43.935\\
+                         8 & 4.245 & 2.751 & 12.320 & 8.836 & 26.993 & 23.497 & 27.644 & 26.594\\
+                         16 & 2.671 & 1.578 & 7.473 & 4.932 & 16.557 & 12.930 & 15.956 & 14.429\\
+                         32 & 1.887 & 1.075 & 4.391 & 2.794 & 9.883 & 7.345 & 10.014 & 7.619\\\bottomrule\end{tabular}\end{center}
+                         Về mặt phần cứng GPU (Tesla T4), có hai quy luật rõ rệt từ bảng trên: (1) ở kích thước batch nhỏ ($B=1$), thông lượng bị chi phối mạnh bởi độ trễ khởi chạy nhân tính toán CUDA (\emph{kernel launch overhead}) qua vòng lặp $D$ tầng tuần tự; khi tăng batch từ 1 lên 16, thông lượng tăng gấp 5--8 lần nhờ tận dụng song song hóa ma trận; (2) từ batch 16 lên 64, thông lượng bão hòa dần (thậm chí giảm nhẹ ở Basic L16 từ 16.557 xuống 15.956 token/giây) do tỷ lệ token đệm padding trong batch lớn tăng lên khiến GPU phải tính cả trên các vị trí dư thừa trước khi bị mặt nạ loại bỏ ở hàm mất mát.
+
+                         \begin{center}\small\begin{tabular}{@{}lrrrr@{}}\toprule Lượt (seed 42) & Epoch & Thời gian train (s) & Đỉnh VRAM (MiB) & Phạm vi đo VRAM\\\midrule
+                         R0 (Basic L16) & 106 & 3.438,8 & 4.315 & toàn thiết bị\\
+                         O1 (Basic L4) & 144 & 1.815,4 & 1.171,3 & PyTorch cấp phát\\
+                         O2 (Basic L8) & 89 & 1.726,9 & 1.170,7 & PyTorch cấp phát\\
+                         R1 (Full L16) & 73 & 4.400,1 & 3.415,3 & PyTorch cấp phát\\
+                         O3 (Basic L32) & 128 & 6.880,5 & 3.396,4 & PyTorch cấp phát\\\bottomrule\end{tabular}\end{center}
+                         Về quy mô tham số (tính cả ma trận BioWordVec cố định), B0 có 3.484.282 tham số, R0 (Basic) có 4.223.740, R1 (Full) có 4.411.980 và A3 (không chia sẻ decoder) lên tới 7.855.780 tham số.
+
+                         \subsection{Ảnh hưởng đến chất lượng F1 trên tập TEST}
+                         \begin{center}\small\begin{tabular}{@{}lrrr@{}}\toprule $L$ & Basic F1 & Full F1 & $\Delta$ (Full $-$ Basic)\\\midrule
+                         4 & 76,00 $\pm$ 0,21 & 76,30 $\pm$ 0,23 & +0,30\\
+                         8 & 76,41 $\pm$ 0,52 & 76,22 $\pm$ 0,07 & -0,19\\
+                         16 & 76,56 $\pm$ 0,34 & 76,10 $\pm$ 0,65 & -0,46\\
+                         32 & 76,37 $\pm$ 0,19 & 76,44 $\pm$ 0,34 & +0,07\\\bottomrule\end{tabular}\par\smallskip{\footnotesize Kết quả TEST V1 trung bình qua 3 seed.}\end{center}
+                         Trong nhánh Basic, hiệu năng đạt đỉnh tại $L=16$ (76,56\%) vì đại đa số thực thể GENIA có độ dài dưới 16 token; khi tăng lên $L=32$, thêm tầng không mang lại lợi ích rõ rệt. Trong nhánh Full, điểm trung bình đạt cao nhất tại $L=32$ (76,44\%). Nhánh Inverse Pyramid giúp cải thiện nhẹ ở $L=4$ (+0,30 điểm) và $L=32$ (+0,07 điểm), nhưng lại giảm nhẹ theo trung bình tại $L=8$ và $L=16$. Tách riêng từng seed tại $L=16$ cho thấy Full thực tế cao hơn Basic ở hai seed 43 (+0,03) và 44 (+0,18), nhưng riêng seed 42 thấp hơn 1,59 điểm (75,35\% so với 76,94\%), kéo trung bình xuống. Một yếu tố ghi nhận được từ cấu hình lưu trữ là phiên R0 seed 42 có \texttt{tag\_vocab\_size}=60 trong khi 36 lượt Pyramid còn lại có kích thước đầu ra bằng 100.
+
+                         \section{Biểu diễn ngôn ngữ, Ablation và Tốc độ học}
+                         \subsection{Tích hợp mô hình ngôn ngữ (H1--H6, seed 42, $L=16$)}
+                         \begin{center}\small\begin{tabular}{@{}lrrrrr@{}}\toprule Mã & Nguồn LM & P & R & F1 & Wang (F1)\\\midrule
+                         H1 & BioBERT & 79,46 & 76,87 & 78,15 & 79,19\\
+                         H2 & ALBERT & 79,91 & 75,63 & 77,71 & 78,82\\
+                         H3 & BioBERT + Flair & 79,13 & 78,24 & 78,68 & 79,24\\
+                         H4 & ALBERT + Flair & 79,24 & 76,94 & 78,08 & 78,93\\
+                         H5 & BioBERT + ALBERT & 78,78 & 77,70 & 78,24 & 78,95\\
+                         H6 & BioBERT + Flair (Full) & 80,14 & 76,89 & 78,48 & 79,31\\\bottomrule\end{tabular}\par\smallskip{\footnotesize Kết quả TEST seed 42; cột cuối đối chiếu với GENIA trong Wang \cite{wang}.}\end{center}
+                         Tất cả các cấu hình tích hợp mô hình ngôn ngữ đều vượt trội so với bản không LM (76,94\% của Basic-42 và 75,35\% của Full-42). Trong đó, \textbf{H3 (Basic + BioBERT + Flair)} đạt 78,68\% — cao nhất trong toàn bộ 40 lượt chạy. Khi phân tích sâu theo cặp nguồn LM, có ba quan sát đáng chú ý: (1) kết hợp hai hệ biểu diễn bổ trợ nhau là ngữ cảnh subword (BioBERT) và ngữ cảnh ký tự (Flair) ở H3 đạt F1 cao hơn 0,44 điểm so với ghép hai mô hình cùng họ Transformer subword là BioBERT + ALBERT ở H5 (78,24\%), dù chiều đặc trưng của H5 lớn hơn nhiều (5.120 so với 3.324); (2) ở cấu hình đơn LM, BioBERT chuyên biệt miền (78,15\%) vượt ALBERT đa miền (77,71\%) nhờ từ vựng WordPiece và trọng số tự chú ý đã học trực tiếp trên PubMed/PMC; và (3) khi chuyển sang kiến trúc Full với cùng đặc trưng (H6), Precision tăng mạnh từ 79,13\% lên 80,14\% nhưng Recall giảm từ 78,24\% xuống 76,89\%, đưa F1 tổng xuống 78,48\%.
+
+                         \subsection{Thí nghiệm cắt bỏ thành phần (Ablation A1--A5, seed 42)}
+                         \begin{center}\small\begin{tabular}{@{}lrrrrr@{}}\toprule Biến thể & Thay đổi so với R0-42 & P & R & F1 & $\Delta$\\\midrule
+                         A1 & Bỏ kênh ký tự (Character Embedding) & 74,92 & 75,10 & 75,01 & -1,93\\
+                         A2 & Bỏ Layer Normalization & 77,90 & 75,28 & 76,57 & -0,37\\
+                         A3 & BiLSTM giải mã riêng từng tầng & 77,51 & 74,20 & 75,82 & -1,12\\
+                         A4 & Thay ghép Linear bằng Mean Pooling & 79,73 & 73,15 & 76,30 & -0,64\\
+                         A5 & Thay ghép Linear bằng Max Pooling & 78,42 & 74,00 & 76,15 & -0,79\\\bottomrule\end{tabular}\end{center}
+                         Cả năm biến thể đều làm giảm F1 so với R0-42 (76,94\%), hoàn toàn nhất quán với xu hướng trong nghiên cứu của Wang \cite{wang} và khớp trực tiếp với các phân tích lý thuyết ở Mục~\ref{sec:theory}:
+                         \begin{itemize}
+                         \item \textbf{Loại bỏ kênh ký tự (A1, $-1{,}93$ điểm):} Tạo sụt giảm lớn nhất, đặc biệt ở Precision (giảm từ 77,76\% xuống 74,92\%), xác nhận vai trò bù đắp cho 3,30\% từ OOV và phân biệt các biến thể hình thái có dấu gạch nối hoặc hậu tố ngắn.
+                         \item \textbf{Tách riêng bộ giải mã theo tầng (A3, $-1{,}12$ điểm):} Làm tổng tham số tăng gần gấp đôi (từ 4,22M lên 7,86M) khiến các tầng cao (vốn có ít mẫu thực thể dài hơn) không còn được điều chuẩn thông qua chia sẻ trọng số $D_\theta$ với các tầng thấp nhiều mẫu.
+                         \item \textbf{Thay phép chiếu tuyến tính bằng Pooling (A4, $-0{,}64$; A5, $-0{,}79$):} Khi dùng Mean hoặc Max Pooling thay cho $W_c[u_{\ell-1, i}; u_{\ell-1, i+1}] + b_c$, mạng mất khả năng phân biệt vai trò bất đối xứng giữa thành phần bên trái (bổ ngữ đứng trước) và thành phần bên phải (danh từ trung tâm); đồng thời Max Pooling (A5) suy giảm mạnh hơn Mean Pooling (A4) do chỉ truyền gradient cục bộ về đúng vị trí cực đại theo từng chiều.
+                         \item \textbf{Bỏ Layer Normalization (A2, $-0{,}37$ điểm):} Mất ổn định phân phối kích hoạt trước khi qua bộ giải mã BiLSTM chia sẻ qua nhiều tầng liên tiếp, làm giảm Recall từ 76,15\% xuống 75,28\%.
+                         \end{itemize}
+
+                         \subsection{Khảo sát tốc độ học (T1, R0, T2, seed 42)}-
+\begin{center}\small\begin{tabular}{@{}lrrrrr@{}}\toprule Mã & LR & TEST F1 & Best VALID F1 & Epoch best & Epoch dừng\\\midrule
+T1 & 0,005 & 76,11 & 76,91 & 100 & 120\\
+R0 & 0,010 & 76,94 & 77,77 & 86 & 106\\
+T2 & 0,020 & 76,83 & 77,91 & 56 & 76\\\bottomrule\end{tabular}\end{center}
+\begin{figure}[htbp]\centering\includegraphics[width=.92\linewidth]{fig_lr_curves.png}\caption{Diễn biến TRAIN loss và VALID F1 theo epoch ở ba tốc độ học (seed 42).}\label{fig:lr_curves}\end{figure}
+
+Tốc độ học $\mathrm{LR}=0{,}02$ (T2) giúp hội tụ nhanh nhất (đỉnh VALID ở epoch 56 với 77,91\%) nhờ bước nhảy ban đầu lớn giúp thoát sớm vùng phẳng ban đầu của hàm mất mát; tuy nhiên trên tập TEST chỉ đạt 76,83\%, thấp hơn nhẹ so với mức 76,94\% của $\mathrm{LR}=0{,}01$ (R0). Ngược lại, $\mathrm{LR}=0{,}005$ (T1) giảm loss chậm hơn hẳn trong 40 epoch đầu (Hình~\ref{fig:lr_curves}), phải kéo dài tới epoch 100 mới đạt đỉnh VALID 76,91\% và đạt 76,11\% trên TEST. Điều này cho thấy cấu hình mặc định $\eta_0 = 0{,}01$ kết hợp suy giảm theo bước của Wang và cộng sự là điểm cân bằng hợp lý giữa tốc độ hội tụ và khả năng tổng quát hóa trên GENIA V1.
+
+\section{Ứng dụng Demo và trực quan hóa Heat Map Gradient}
+\subsection{Giao diện ứng dụng Demo}
+Để trình bày trực tiếp kết quả nghiên cứu mà không làm thay đổi dữ liệu hay kết quả nghiệm thu, đồ án xây dựng ứng dụng web bằng Streamlit (\texttt{demo\_ui/streamlit\_app.py}) hoạt động theo cơ chế chỉ đọc (READ-ONLY):
+\begin{itemize}
+\item \textbf{Suy luận trực tiếp (Tab Run NER):} nạp 40 checkpoint thuộc 22 họ mô hình (\texttt{B0}, \texttt{Basic}, \texttt{Full}, \texttt{O1--O3}, \texttt{H1--H6}, \texttt{A1--A5}, \texttt{T1--T2}); cho phép nhập câu mới hoặc chọn câu mẫu đại diện từ \texttt{valid.GENIA.json} (thực thể lồng nhau, đa loại, câu không chứa thực thể). Giao diện tô màu phân tầng các thực thể lồng nhau, liệt kê bảng span và quan hệ \texttt{NESTED} / \texttt{CROSS}.
+\item \textbf{Bảng điều khiển kết quả (Tab So sánh Basic / Full):} hiển thị biểu đồ đối chiếu và các bảng số liệu TEST đã nghiệm thu từ \texttt{final\_test\_results\_v1.csv}.
+\end{itemize}
+\begin{figure}[htbp]\centering\includegraphics[width=.94\linewidth]{fig_demo_ui.png}\caption{Giao diện ứng dụng Demo khi chạy suy luận thật câu mẫu \texttt{\#25} bằng checkpoint \texttt{R0\_seed42}.}\label{fig:demo_ui}\end{figure}
+
+\subsection{Phân tích đóng góp token bằng Heat Map Gradient}
+Để giải thích cơ chế ra quyết định của mô hình với các thực thể lồng nhau, ứng dụng tích hợp công cụ trực quan hóa gradient trực tiếp từ checkpoint Pyramid mà không cần huấn luyện lại. Khi chạy suy luận ở chế độ \texttt{eval()}, hệ thống giữ lại tensor biểu diễn đầu vào $x_t$ tại lớp \texttt{token\_embedding} và lan truyền ngược từ điểm logit của từng span dự đoán để tính hai thước đo độ nhạy chuẩn hóa về $[0, 1]$:
+\begin{itemize}
+\item \textbf{Gradient L2:} $\|\nabla_{x_t}\text{logit}\|_2$ — đo độ nhạy tổng thể của dự đoán span đối với biểu diễn token tại vị trí $t$.
+\item \textbf{Grad $\times$ Input:} $|\nabla_{x_t}\text{logit} \odot x_t|$ — làm nổi bật các từ khóa quyết định biên và nhãn thực thể.
+\end{itemize}
+Kết quả được vẽ thành \textbf{Heat Map Gradient 2D (\texttt{Span $\times$ Token})}, trong đó mỗi hàng là một span dự đoán (sắp xếp theo cấp lồng \texttt{L0}, \texttt{L1}\dots), mỗi cột là một token trong câu và các ô thuộc phạm vi span được đóng khung viền xanh dương (Hình~\ref{fig:heatmap_2d}). Cách biểu diễn ma trận rời rạc phản ánh chính xác từng token và cho phép quan sát sự dịch chuyển chú ý giữa span cha và span con. Trên câu mẫu \texttt{\#25} của \texttt{valid.GENIA.json} với \texttt{R0\_seed42} (chi tiết trong Bảng~\ref{tab:valid25_spans}), mô hình giải mã được 5 span gồm cặp lồng \texttt{G\#cell\_line [13,21)} chứa hai thực thể con \texttt{G\#protein [13,14)} (\textit{phytohemagglutinin}) và \texttt{G\#protein [15,16)} (\textit{pha}). Tước đo \textbf{Grad $\times$ Input} chỉ ra rằng dự đoán span cha tập trung mạnh vào các từ khóa \textit{activated} (0,975), \textit{pha} (0,682) và \textit{lymphocytes} (0,652), cho thấy tầng cao dựa vào cả từ khóa kích hoạt lẫn tên thực thể con bên trong để khép đúng cụm danh từ dài 8 token. Ngược lại, trên câu \texttt{\#8} (nhãn gốc có \texttt{G\#cell\_type [12,15)} chứa \texttt{G\#cell\_type [14,15)}), các mô hình \texttt{B0}, \texttt{R0} và \texttt{R1} đều bỏ sót span con \textit{monocytes} \texttt{[14,15)}, phản ánh hạn chế thực tế khi phân giải các thực thể con dài 1 token trùng loại nhãn với thực thể cha và nằm sát biên phải.
+
+\begin{table}[htbp]\centering\small
+\caption{Chi tiết 5 span suy luận thật trên câu mẫu \texttt{VALID \#25} bằng checkpoint \texttt{R0\_seed42}.}\label{tab:valid25_spans}
+\begin{tabularx}{\linewidth}{@{}lll>{\raggedright\arraybackslash}Xl@{}}\toprule Khoảng & Loại thực thể & Tầng & Chuỗi token tương ứng & Quan hệ\\\midrule
+\texttt{[3, 10)} & \texttt{G\#DNA} & L6 & \emph{c-fos, c-jun and jun-b proto-oncogenes} & Độc lập\\
+\texttt{[13, 21)} & \texttt{G\#cell\_line} & L7 & \emph{phytohemagglutinin ( pha ) -activated ... lymphocytes} & Cha (chứa 2 con)\\
+\texttt{[13, 14)} & \texttt{G\#protein} & L0 & \emph{phytohemagglutinin} & Lồng trong \texttt{[13,21)}\\
+\texttt{[15, 16)} & \texttt{G\#protein} & L0 & \emph{pha} & Lồng trong \texttt{[13,21)}\\
+\texttt{[22, 23)} & \texttt{G\#cell\_type} & L0 & \emph{pbl} & Độc lập\\\bottomrule
+\end{tabularx}\end{table}
+\begin{figure}[htbp]\centering\includegraphics[width=.96\linewidth]{fig_heatmap_2d.png}\caption{Heat Map Gradient 2D (\textbf{Grad $\times$ Input}) trên toàn bộ 5 span dự đoán của câu \texttt{VALID \#25} với mô hình \texttt{R0\_seed42}.}\label{fig:heatmap_2d}\end{figure}
+
+\chapter{Tổng kết}
+Đề tài đã hoàn thành việc nghiên cứu, cài đặt và đánh giá đối chứng có kiểm soát các kiến trúc mạng nơ-ron cho bài toán Nhận dạng thực thể lồng nhau (Nested NER) trên bộ benchmark chuẩn hóa GENIA (\texttt{protocol\_clean\_v1}). Toàn bộ quy trình được triển khai nhất quán từ khâu làm sạch dữ liệu chống rò rỉ mức bài báo, kiểm chứng 6 bước trước khi huấn luyện, vận hành 40 lượt huấn luyện qua 22 cấu hình mô hình, cho đến xây dựng ứng dụng demo tích hợp trực quan hóa Heat Map Gradient 2D (\texttt{Span $\times$ Token}).
+
+\section{Trả lời các câu hỏi nghiên cứu}
+\subhead{Câu hỏi nghiên cứu RQ1.}
+Trên cùng tập TEST của bộ benchmark chuẩn hóa, mô hình Pyramid-Full ($L=16$) đạt Micro-F1 trung bình 76,10\% ($\pm 0{,}65$), vượt 3,41 điểm phần trăm so với mức 72,69\% ($\pm 0{,}21$) của mô hình nền Ju BiLSTM--CRF (B0); trong khi Pyramid-Basic đạt 76,56\% ($\pm 0{,}34$), cao hơn B0 3,87 điểm. Phân rã thành phần Precision và Recall cho thấy lợi thế quyết định của kiến trúc kim tự tháp đến từ bước nhảy Recall (+4,6 đến +5,6 điểm), khẳng định rằng việc xây dựng cấu trúc cửa sổ liên tục mọi tầng giúp giảm thiểu tình trạng bỏ sót thực thể do lan truyền lỗi gộp tuần tự ở B0.
+
+\subhead{Câu hỏi nghiên cứu RQ2.}
+Với độ sâu $L \in \{4, 8, 16, 32\}$, nhánh Pyramid-Basic đạt đỉnh trung bình tại $L=16$ (76,56\%), còn nhánh Pyramid-Full đạt đỉnh tại $L=32$ (76,44\%). Nhánh Inverse Pyramid mang lại cải thiện dương ở $L=4$ (+0,30 điểm) và $L=32$ (+0,07 điểm), nhưng làm giảm gần một nửa thông lượng suy luận ở batch nhỏ do phải thực hiện thêm lượt tích chập và BiLSTM đi xuống. Như vậy, trong thực tế triển khai, $L=4$ là điểm cân bằng tối ưu cho thông lượng (43.935--45.677 token/giây ở batch 64), còn $L=16$ hoặc $L=32$ phù hợp khi ưu tiên độ chính xác dự đoán.
+
+\section{Tổng hợp đóng góp thực nghiệm và công cụ}
+Ngoài hai câu hỏi chính, các thí nghiệm mở rộng khẳng định ba kết luận kỹ thuật quan trọng: (1) kết hợp đặc trưng ngữ cảnh tiền huấn luyện BioBERT + Flair giúp nâng đỉnh hiệu năng lên 78,68\% (H3) và 78,48\% (H6); (2) kênh hình thái ký tự là thành phần thiết yếu nhất (bỏ đi làm giảm 1,93 điểm ở A1), theo sau là việc chia sẻ trọng số bộ giải mã (bỏ đi làm giảm 1,12 điểm và tăng gần gấp đôi số tham số ở A3); và (3) hệ thống demo cùng Heat Map Gradient cho phép truy vết trực tiếp nguyên nhân dự đoán và bỏ sót thực thể lồng nhau ngay trên checkpoint đã lưu.
+
+\chapter{Bình luận và thảo luận}
+
+\section{Đối chiếu kết quả với công bố gốc}
+Trong bài báo gốc của Wang \cite{wang}, F1 trên tập benchmark GENIA đạt 74,7\% cho Ju (trên split khác), 77,55\% cho Basic và 77,78\% cho Full; trên ACE2005, Basic đạt 77,6 / 78,8 / 79,3 / 79,3\% tại $L=4/8/16/32$, tương đồng với xu hướng hội tụ quanh $L=16$ trong thực nghiệm của đề tài. Chênh lệch nhẹ về điểm số tuyệt đối và hiệu số Full $-$ Basic tại $L=16$ (hay giữa H6 và H3) bắt nguồn từ bốn yếu tố thiết lập thực nghiệm: (i) bộ chia tập chống rò rỉ dữ liệu V1 đã loại bỏ các bài báo trùng nội dung giữa TRAIN/VALID/TEST; (ii) nguồn vector từ \texttt{BioWordVec 200d} thay cho vector PubMed của Chiu \cite{chiu}; (iii) kích thước batch và quy tắc dừng sớm chuẩn hóa theo VALID; và (iv) kích thước đầu ra phân loại ở cấu hình lưu trữ.
+
+\section{Thảo luận về cơ chế hai chiều và biến thiên theo Seed}
+Một phát hiện đáng chú ý của đồ án là trên giao thức V1, Pyramid-Full không luôn vượt Pyramid-Basic ở mọi độ sâu như giả thuyết lý thuyết ban đầu. Quan sát chi tiết từng seed tại $L=16$ cho thấy Full thực sự vượt Basic trên hai seed 43 (+0,03) và 44 (+0,18), nhưng riêng seed 42 thấp hơn 1,59 điểm — trùng khớp với sự khác biệt về \texttt{tag\_vocab\_size} (60 ở R0-42 so với 100 ở các lượt Pyramid còn lại) và tốc độ hội tụ sớm hơn (73 so với 106 epoch). Về mặt kiến trúc, nhánh Inverse Pyramid bổ sung đệm $p=1$ tạo ra thêm tham số và biến động phương sai lớn hơn giữa các seed (SD 0,65\% so với 0,34\% của Basic tại $L=16$), đồng thời đẩy trọng tâm dự đoán theo hướng tăng Precision (ví dụ H6 đạt 80,14\% so với 79,13\% của H3) nhưng làm giảm nhẹ Recall ở các thực thể con ngắn.
+
+\section{Phân tích lỗi, hạn chế và hướng phát triển}
+Trên tập TEST V1 có 636 thực thể con và 587 thực thể cha theo quan hệ bao chứa nghiêm ngặt (tổng cộng 1.208 thực thể tham gia cấu trúc lồng nhau). Do bộ kết quả nghiệm thu cuối chỉ lưu tổng hợp P/R/F1 toàn cục nên chưa tách riêng được Recall theo từng cấp độ lồng trên TEST; tuy nhiên qua kiểm tra suy luận và Heat Map Gradient trên tập VALID (câu \texttt{\#8} và \texttt{\#25}), có thể thấy mô hình xử lý tốt các cụm có từ khóa ngữ cảnh rõ ràng (như \textit{activated}, \textit{pha}, \textit{lymphocytes} với độ nhạy chuẩn hóa từ 0,65 đến 0,98) nhưng vẫn dễ bỏ sót các thực thể con ngắn nằm sát biên phải của thực thể cha (như \textit{monocytes} \texttt{[14,15)} bên trong \texttt{[12,15)}).
+
+Về giới hạn của đề tài, số lượng 3 seed cho phép quan sát độ biến thiên nhưng chưa đủ để kiểm định ý nghĩa thống kê phi tham số cho các chênh lệch nhỏ, đặc biệt ở các nhóm mở rộng đơn seed (H, A, T). Trong hướng phát triển tiếp theo về mặt Khoa học máy tính, có thể mở rộng đánh giá đa seed cho các mô hình kết hợp Transformer, đối chiếu trực tiếp trên cùng bộ chia GENIA V1 với các kiến trúc thuộc nhóm khác như Span-based \cite{span}, Generative/Pointer (BARTNER) \cite{yan2021} và Word-pair (W$^2$NER) \cite{w2}, bổ sung thống kê lỗi theo độ sâu lồng và độ dài thực thể, cũng như triển khai thử nghiệm trên các bộ dữ liệu tiếng Việt khi có chuẩn lồng nhau công khai phù hợp.
+
+\clearpage\phantomsection\begin{thebibliography}{99}
+\bibitem{wang} J. Wang, L. Shou, K. Chen và G. Chen (2020). Pyramid: A Layered Model for Nested Named Entity Recognition. ACL.
+\bibitem{ju} M. Ju, M. Miwa và S. Ananiadou (2018). A Neural Layered Model for Nested Named Entity Recognition. NAACL-HLT.
+\bibitem{genia} J.-D. Kim, T. Ohta, Y. Tateisi và J. Tsujii (2003). GENIA corpus—a semantically annotated corpus for bio-textmining. Bioinformatics.
+\bibitem{chiu} B. Chiu, G. Crichton, A. Korhonen và S. Pyysalo (2016). How to Train good Word Embeddings for Biomedical NLP. BioNLP.
+\bibitem{biowv} Y. Zhang, Q. Chen, Z. Yang, H. Lin và Z. Lu (2019). BioWordVec, improving biomedical word embeddings with subword information and MeSH. Scientific Data.
+\bibitem{biobert} J. Lee và cộng sự (2020). BioBERT: a pre-trained biomedical language representation model for biomedical text mining. Bioinformatics.
+\bibitem{albert} Z. Lan và cộng sự (2020). ALBERT: A Lite BERT for Self-supervised Learning of Language Representations. ICLR.
+\bibitem{flair} A. Akbik, D. Blythe và R. Vollgraf (2018). Contextual String Embeddings for Sequence Labeling. COLING.
+\bibitem{span} M. G. Sohrab và M. Miwa (2018). Deep Exhaustive Model for Nested Named Entity Recognition. EMNLP.
+\bibitem{w2} J. Li và cộng sự (2022). Unified Named Entity Recognition as Word-Word Relation Classification. AAAI.
+\bibitem{vlsp} VLSP (2018). Named Entity Recognition for Vietnamese, mô tả shared task và điều kiện truy cập.
+\bibitem{vlspstudy} N. T. M. Huyen và cộng sự. VLSP Shared Task: Named Entity Recognition. Journal of Computer Science and Cybernetics, tập 34, số 4.
+\bibitem{phoner} T. H. Truong, M. H. Dao và D. Q. Nguyen (2021). COVID-19 Named Entity Recognition for Vietnamese. NAACL-HLT.
+\bibitem{conll} E. F. Tjong Kim Sang và F. De Meulder (2003). Introduction to the CoNLL-2003 Shared Task: Language-Independent Named Entity Recognition. CoNLL.
+\bibitem{lstm} S. Hochreiter và J. Schmidhuber (1997). Long Short-Term Memory. Neural Computation.
+\bibitem{ln} J. L. Ba, J. R. Kiros và G. E. Hinton (2016). Layer Normalization. arXiv:1607.06450.
+\bibitem{drop} N. Srivastava, G. Hinton, A. Krizhevsky, I. Sutskever và R. Salakhutdinov (2014). Dropout: A Simple Way to Prevent Neural Networks from Overfitting. Journal of Machine Learning Research, 15, 1929--1958.
+\bibitem{attn} A. Vaswani và cộng sự (2017). Attention Is All You Need. NeurIPS.
+\bibitem{bert} J. Devlin, M.-W. Chang, K. Lee và K. Toutanova (2019). BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding. NAACL.
+\bibitem{lample} G. Lample, M. Ballesteros, S. Subramanian, K. Kawakami và C. Dyer (2016). Neural Architectures for Named Entity Recognition. NAACL-HLT.
+\bibitem{lu2015} W. Lu và D. Roth (2015). Joint Mention Extraction and Classification with Mention Hypergraphs. EMNLP.
+\bibitem{katiyar2018} A. Katiyar và C. Cardie (2018). Nested Named Entity Recognition Revisited. NAACL-HLT.
+\bibitem{strakova2019} J. Straková, M. Straka và J. Hajič (2019). Neural Architectures for Nested NER through Linearization. ACL.
+\bibitem{li2020mrc} X. Li và cộng sự (2020). A Unified MRC Framework for Named Entity Recognition. ACL.
+\bibitem{yan2021} H. Yan, T. Gui, J. Dai, Q. Guo, Z. Zhang và X. Qiu (2021). A Unified Generative Framework for Various NER Subtasks. ACL.
+\end{thebibliography}\appendix
+\renewcommand{\thetable}{\Alph{chapter}.\arabic{table}}
+\chapter{Cấu hình chi tiết của các mô hình}
+\begin{longtable}{@{}lllr@{}}\caption{Danh sách 22 cấu hình và 40 lượt huấn luyện.}\\\toprule Mã & Cấu hình & Seed & Lượt\\\midrule\endfirsthead\toprule Mã & Cấu hình & Seed & Lượt\\\midrule\endhead R0 & Basic, L=16 & 42, 43, 44 & 3\\
+R1 & Full, L=16 & 42, 43, 44 & 3\\
+O1 & Basic, L=4 & 42, 43, 44 & 3\\
+O2 & Basic, L=8 & 42, 43, 44 & 3\\
+O3 & Basic, L=32 & 42, 43, 44 & 3\\
+H1 & Basic + BioBERT & 42 & 1\\
+H2 & Basic + ALBERT & 42 & 1\\
+H3 & Basic + BioBERT + Flair & 42 & 1\\
+H4 & Basic + ALBERT + Flair & 42 & 1\\
+H5 & Basic + BioBERT + ALBERT & 42 & 1\\
+H6 & Full + BioBERT + Flair & 42 & 1\\
+A1 & Basic, bỏ kênh ký tự & 42 & 1\\
+A2 & Basic, bỏ LayerNorm & 42 & 1\\
+A3 & Basic, decoder riêng theo tầng & 42 & 1\\
+A4 & Basic, Mean Pooling & 42 & 1\\
+A5 & Basic, Max Pooling & 42 & 1\\
+T1 & Basic, LR 0,005 & 42 & 1\\
+T2 & Basic, LR 0,02 & 42 & 1\\
+B0 & Ju BiLSTM--CRF, dừng VALID & 42, 43, 44 & 3\\
+Full-L32 & Full, L=32 & 42, 43, 44 & 3\\
+Full-L4 & Full, L=4 & 42, 43, 44 & 3\\
+Full-L8 & Full, L=8 & 42, 43, 44 & 3\\\bottomrule\end{longtable}
+
+\chapter{Kết quả thực nghiệm theo từng Random Seed}
+{\small\begin{longtable}{@{}lrrrrrrr@{}}\caption{Kết quả chi tiết 40 lượt huấn luyện trên VALID và TEST.}\\\toprule Mã & Seed & Best ep. & VALID F1 & TEST P & TEST R & TEST F1 & Eval. (s)\\\midrule
+\endfirsthead \toprule Mã & Seed & Best ep. & VALID F1 & TEST P & TEST R & TEST F1 & Eval. (s)\\\midrule
+\endhead B0 & 42 & 95 & 74,94 & 76,45 & 69,40 & 72,76 & 164,4\\
+B0 & 43 & 85 & 74,72 & 75,97 & 69,26 & 72,46 & 136,6\\
+B0 & 44 & 128 & 74,48 & 76,15 & 69,84 & 72,86 & 92,8\\
+R0 & 42 & 86 & 77,77 & 77,76 & 76,15 & 76,94 & 223,1\\
+R0 & 43 & 95 & 78,01 & 78,53 & 74,48 & 76,45 & 42,3\\
+R0 & 44 & 76 & 77,60 & 78,03 & 74,61 & 76,28 & 106,5\\
+R1 & 42 & 53 & 77,35 & 78,24 & 72,66 & 75,35 & 200,9\\
+R1 & 43 & 80 & 77,51 & 78,78 & 74,30 & 76,48 & 357,1\\
+R1 & 44 & 89 & 77,45 & 77,60 & 75,35 & 76,46 & 364,8\\
+O1 & 42 & 124 & 77,57 & 78,93 & 73,51 & 76,12 & 62,9\\
+O1 & 43 & 103 & 77,05 & 76,46 & 75,79 & 76,12 & 60,4\\
+O1 & 44 & 120 & 76,95 & 78,44 & 73,24 & 75,75 & 93,5\\
+O2 & 42 & 69 & 77,67 & 78,21 & 74,00 & 76,05 & 112,1\\
+O2 & 43 & 80 & 77,00 & 78,84 & 73,69 & 76,17 & 36,2\\
+O2 & 44 & 144 & 77,87 & 79,01 & 75,10 & 77,00 & 13,1\\
+O3 & 42 & 108 & 78,07 & 77,84 & 75,35 & 76,58 & 242,9\\
+O3 & 43 & 80 & 77,66 & 77,42 & 75,21 & 76,30 & 371,9\\
+O3 & 44 & 123 & 77,87 & 77,39 & 75,08 & 76,22 & 189,8\\
+Full-L4 & 42 & 100 & 77,47 & 75,94 & 76,54 & 76,24 & 18,7\\
+Full-L4 & 43 & 123 & 77,60 & 77,80 & 74,48 & 76,11 & 13,9\\
+Full-L4 & 44 & 136 & 77,47 & 78,41 & 74,78 & 76,55 & 14,2\\
+Full-L8 & 42 & 78 & 77,66 & 77,29 & 75,03 & 76,14 & 24,8\\
+Full-L8 & 43 & 81 & 77,89 & 77,95 & 74,61 & 76,24 & 79,6\\
+Full-L8 & 44 & 104 & 77,61 & 77,57 & 75,03 & 76,28 & 37,2\\
+Full-L32 & 42 & 120 & 78,00 & 77,77 & 75,72 & 76,73 & 164,8\\
+Full-L32 & 43 & 103 & 78,02 & 78,60 & 74,55 & 76,52 & 166,8\\
+Full-L32 & 44 & 84 & 78,13 & 77,45 & 74,73 & 76,06 & 2269,5\\
+H1 & 42 & 129 & 78,83 & 79,46 & 76,87 & 78,15 & 63,4\\
+H2 & 42 & 81 & 78,88 & 79,91 & 75,63 & 77,71 & 40,4\\
+H3 & 42 & 122 & 79,01 & 79,13 & 78,24 & 78,68 & 40,8\\
+H4 & 42 & 46 & 79,00 & 79,24 & 76,94 & 78,08 & 46,0\\
+H5 & 42 & 54 & 78,66 & 78,78 & 77,70 & 78,24 & 28,2\\
+H6 & 42 & 109 & 78,95 & 80,14 & 76,89 & 78,48 & 44,3\\
+A1 & 42 & 134 & 76,45 & 74,92 & 75,10 & 75,01 & 161,9\\
+A2 & 42 & 110 & 77,35 & 77,90 & 75,28 & 76,57 & 81,5\\
+A3 & 42 & 102 & 77,77 & 77,51 & 74,20 & 75,82 & 73,1\\
+A4 & 42 & 80 & 77,51 & 79,73 & 73,15 & 76,30 & 24,4\\
+A5 & 42 & 76 & 77,21 & 78,42 & 74,00 & 76,15 & 18,8\\
+T1 & 42 & 100 & 76,91 & 76,62 & 75,62 & 76,11 & 18,9\\
+T2 & 42 & 56 & 77,91 & 78,28 & 75,44 & 76,83 & 18,7\\\bottomrule\end{longtable}}
+
+\chapter{Thống kê chi tiết bộ dữ liệu}
+\begin{table}[htbp]\centering\small
+\begin{tabular}{@{}lrrr@{}}\toprule Loại thực thể & TRAIN & VALID & TEST\\\midrule protein & 29.082 & 2.343 & 3.137\\
+DNA & 7.943 & 1.063 & 1.300\\
+cell\_type & 6.050 & 553 & 626\\
+cell\_line & 3.166 & 343 & 465\\
+RNA & 733 & 140 & 119\\\bottomrule\end{tabular}
+\caption{Số lượng thực thể duy nhất theo từng loại trên GENIA V1.}\end{table}
+\begin{table}[htbp]\centering\small
+\begin{tabular}{@{}lrrrrrrr@{}}\toprule Split & 1 & 2 & 3 & 4 & 5--8 & 9--16 & $>16$\\\midrule TRAIN & 21.838 & 13.118 & 6.348 & 3.019 & 2.359 & 286 & 6\\
+VALID & 1.507 & 1.563 & 763 & 336 & 253 & 19 & 1\\
+TEST & 2.157 & 1.832 & 938 & 406 & 276 & 38 & 0\\\bottomrule\end{tabular}
+\caption{Phân bố độ dài thực thể (tính theo số token GENIA).}\end{table}
+\begin{table}[htbp]\centering\small
+\begin{tabular}{@{}lrrrr@{}}\toprule Split & Span con & Span cha & Hợp & Câu có lồng\\\midrule TRAIN & 4.431 & 4.015 & 8.348 & 3.213\\
+VALID & 427 & 384 & 810 & 327\\
+TEST & 636 & 587 & 1.208 & 450\\\bottomrule\end{tabular}
+\caption{Thống kê quan hệ bao chứa nghiêm ngặt trong cùng một câu.}\end{table}
+\end{document}
+                         
+                         
+
